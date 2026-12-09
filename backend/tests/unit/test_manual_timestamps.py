@@ -37,6 +37,18 @@ class ManualTimestampsTest(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 parse_manual_ranges("DAX EXACT\n" + value)
 
+    def test_joined_ranges(self):
+        s = build_manual_segments("DAX EXACT\n07:35 - 07:54 + 08:20 - 08:43 | Comparison", None, 600)[0]
+        self.assertEqual(s["keep_ranges"], [[455, 474], [500, 523]])
+        self.assertEqual(s["output_offsets"], [0, 19])
+        self.assertEqual(s["range_groups"], [0, 1])
+        self.assertEqual(s["reasoning"], "Comparison")
+
+    def test_invalid_joined_ranges(self):
+        for value in ("00:00 - 00:40 + 01:00 - 01:30", "00:10 - 00:20 + 00:15 - 00:25", "00:10 - 00:20 +"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                parse_manual_ranges("DAX EXACT\n" + value)
+
     def test_maximum_count(self):
         with self.assertRaises(ValueError):
             parse_manual_ranges("DAX EXACT\n" + "\n".join(["00:01 - 00:05"] * 21))
