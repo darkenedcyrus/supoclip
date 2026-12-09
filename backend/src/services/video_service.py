@@ -2286,6 +2286,8 @@ class VideoService:
 
             # Commit paid work before any subsequent storage, analysis or download
             # can fail. The DB copy also repairs an absent word-timing sidecar.
+            from ..media.transcription import proofread_cached_transcript
+            await proofread_cached_transcript(video_path)
             await save_checkpoint({
                 "transcript": transcript,
                 "transcript_data": await run_in_thread(load_cached_transcript_data, video_path),
