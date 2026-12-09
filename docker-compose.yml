@@ -359,7 +359,7 @@ services:
     networks:
       - default
       - content-os-net
-      - ollama-amd
+      - ollama
     # Same platform override as the backend service.
     platform: "${BACKEND_PLATFORM:-linux/amd64}"
     # Starts the video worker and, unless EMBED_CRON_WORKER=0, the cron worker.
@@ -603,7 +603,7 @@ services:
     environment: *worker-environment
     networks:
       - default
-      - ollama-amd
+      - ollama
     restart: unless-stopped
     depends_on:
       postgres:
@@ -708,9 +708,9 @@ volumes:
 networks:
   default:
     name: supoclip-network
-  ollama-amd:
+  ollama:
     external: true
-    name: ollama-amd_default
+    name: ollama_default
   content-os-net:
     external: true
     name: content-os-net
