@@ -28,7 +28,7 @@ class ManualTimestampsTest(unittest.TestCase):
 
     def test_guided_sixty_seconds_can_shorten(self):
         words = {"words": [
-            {"start": 9800, "end": 10300, "text": "Previous."},
+            {"start": 9500, "end": 10300, "text": "Previous."},
             {"start": 10400, "end": 11000, "text": "Start"},
             {"start": 69000, "end": 69600, "text": "end."},
             {"start": 69800, "end": 70200, "text": "Next"},
