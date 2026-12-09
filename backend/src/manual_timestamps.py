@@ -81,8 +81,9 @@ def _align(start, end, words, tolerance, duration):
             result.append((t, 0 if sentence else 1))
         return result
 
-    pairs = [(a, b, sa + sb) for a, sa in candidates(start, True)
-             for b, sb in candidates(end, False)
+    starts, ends = candidates(start, True), candidates(end, False)
+    pairs = [(a, b, sa + sb) for a, sa in starts
+             for b, sb in ends
              if 0 <= a < b <= duration and b - a <= MAX_SECONDS and b - a >= min(1.0, end-start)]
     if not pairs:
         raise ValueError("No safe word boundaries within the selected adjustment window.")
