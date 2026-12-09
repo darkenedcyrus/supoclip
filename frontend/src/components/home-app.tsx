@@ -1226,7 +1226,7 @@ export default function HomeApp() {
                       setInstructionsOpen(true);
                     }}>{label}</button>;
                 })}
-                {daxTimestampMode && <p className="w-full text-xs text-muted-foreground">One range per line: 02:14 - 02:52 | optional title. Up to 20 clips, 60 seconds each. Guided mode prefers sentence and word boundaries within 3 seconds; change the header to DAX GUIDED 1, 5 or 10 for another tolerance.</p>}
+                {daxTimestampMode && <p className="w-full text-xs text-muted-foreground">One clip per line: 02:14 - 02:30 + 03:10 - 03:25 | optional title. Join chronological ranges with +. Up to 20 clips, 60 seconds of combined footage each. Guided mode prefers sentence and word boundaries within 3 seconds; change the header to DAX GUIDED 1, 5 or 10 for another tolerance.</p>}
               </div>
             )}
             {instructionsOffered && instructionsOpen && (
