@@ -321,6 +321,21 @@ def build_final_video_encode_args(
     Level 4.1 covers 1080p30. Original-format output at 60 fps (or 59.94)
     needs 4.2 or x264 rejects the stream.
     """
+    if os.getenv("VIDEO_ENCODER", "libx264") == "h264_nvenc":
+        return [
+            *NO_CHAPTERS,
+            "-c:v", "h264_nvenc",
+            "-preset", "p5",
+            "-tune", "hq",
+            "-rc", "vbr",
+            "-cq", str(crf),
+            "-b:v", "0",
+            "-pix_fmt", "yuv420p",
+            "-profile:v", "high",
+            "-level", level,
+            "-r", str(fps),
+            "-g", "120",
+        ]
     return [
         *NO_CHAPTERS,
         "-c:v", "libx264",
