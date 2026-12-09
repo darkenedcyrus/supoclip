@@ -35,3 +35,30 @@ export function DaxDriveExport({ taskId, clipId }: { taskId: string; clipId: str
     {error && <p role="alert" className="text-xs text-destructive">{error}</p>}
   </div>;
 }
+
+export function DaxDriveExportAll({taskId, clips}: {taskId: string; clips: {id:string; hook_title?:string|null}[]}) {
+  const [enabled,setEnabled]=useState(false);
+  const [busy,setBusy]=useState(false);
+  const [progress,setProgress]=useState("");
+  const [errors,setErrors]=useState<string[]>([]);
+  useEffect(()=>{fetch("/api/dax/export",{cache:"no-store"}).then(r=>r.json()).then(d=>setEnabled(d.enabled===true)).catch(()=>{});},[]);
+  async function saveAll(){
+    if(busy)return;
+    setBusy(true);setErrors([]);
+    let success=0; const failures:string[]=[];
+    try {
+      for(const [i,clip] of clips.entries()){
+        setProgress(`Uploading ${i+1}/${clips.length}…`);
+        try {
+          const response=await fetch("/api/dax/export",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task_id:taskId,clip_id:clip.id})});
+          const data=await response.json();
+          if(!response.ok||data.ok!==true)throw new Error(data.error||"Export failed");
+          success++;
+        } catch(e){failures.push(`${clip.hook_title||"Clip "+(i+1)}: ${e instanceof Error?e.message:"Export failed"}`);}
+      }
+      setProgress(`${success}/${clips.length} saved to Drive`);setErrors(failures);
+    } finally {setBusy(false);}
+  }
+  if(!enabled||!clips.length)return null;
+  return <div className="space-y-1"><button type="button" disabled={busy} onClick={()=>void saveAll()} className="rounded-md border px-3 py-2 text-sm disabled:opacity-50">{busy?progress:"Save All to Google Drive"}</button>{!busy&&progress&&<p className="text-xs">{progress}</p>}{errors.map((error,i)=><p key={i} role="alert" className="text-xs text-destructive">{error}</p>)}</div>;
+}
