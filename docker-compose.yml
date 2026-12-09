@@ -135,6 +135,10 @@ services:
       args:
         BACKEND_CPU_ONLY: ${BACKEND_CPU_ONLY:-false}
     container_name: supoclip-backend
+    networks:
+      - default
+      - ollama
+      - content-os-net
     # linux/amd64 by default, including on Apple Silicon (emulated). Set
     # BACKEND_PLATFORM=linux/arm64 with BACKEND_CPU_ONLY=true for a native
     # arm64 image. CUDA wheels are amd64-only.
@@ -385,6 +389,7 @@ services:
     environment: &worker-environment
       - PYTHONPATH=/app
       - VIDEO_ENCODER=${VIDEO_ENCODER:-libx264}
+      - NVIDIA_DRIVER_CAPABILITIES=compute,video,utility
       - PYTHONUNBUFFERED=1
       - SUPOCLIP_SERVICE=worker
       - POSTHOG_PROJECT_TOKEN=${POSTHOG_PROJECT_TOKEN:-}
