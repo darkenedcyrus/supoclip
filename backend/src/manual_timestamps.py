@@ -80,6 +80,8 @@ def _align(start, end, words, tolerance, duration):
             result.append((target, 1))
         for i, (a, b, token) in enumerate(words):
             t = a if opening else b
+            if (opening and t > target) or (not opening and t < target):
+                continue
             if abs(t - target) > tolerance or not safe(t):
                 continue
             if opening:
@@ -122,8 +124,7 @@ def build_manual_segments(instructions, transcript_data, duration, limit=MAX_RAN
             a, b = _align(start, end, words, tolerance, duration) if mode == "guided" else (start, end)
             selected.append([a, b])
         if any(selected[i][0] < selected[i-1][1] for i in range(1, len(selected))) or sum(b-a for a,b in selected) > MAX_SECONDS:
-            # Keep the requested cuts when independent boundary adjustments conflict.
-            selected = [list(pair) for pair in parts]
+            raise ValueError("Guided boundary expansion overlaps another range or exceeds 60 seconds; reduce tolerance or use DAX EXACT.")
         offsets = []
         elapsed = 0.0
         for a, b in selected:
