@@ -40,7 +40,6 @@ export async function GET(request: Request) {
         AND c.parent_content_id IS NULL
         AND c.source_platform_id ~ '^[A-Za-z0-9_-]{11}$'
         AND c.archive_location LIKE 'gdrive:%'
-        AND c.original_publish_at >= now() - interval '90 days'
         AND c.original_publish_at <= now()
         AND c.obsolete IS NOT TRUE
         AND c.metadata->>'privacy_status' = 'public'
