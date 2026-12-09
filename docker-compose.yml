@@ -378,6 +378,7 @@ services:
       - clips:/app/clips
     environment: &worker-environment
       - PYTHONPATH=/app
+      - VIDEO_ENCODER=${VIDEO_ENCODER:-libx264}
       - PYTHONUNBUFFERED=1
       - SUPOCLIP_SERVICE=worker
       - POSTHOG_PROJECT_TOKEN=${POSTHOG_PROJECT_TOKEN:-}
