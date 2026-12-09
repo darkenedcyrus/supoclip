@@ -716,7 +716,9 @@ export default function HomeApp() {
     usesWorkflowLength ? t(`lengthByWorkflow.${lengthWorkflow}.${key === "title" ? "picker" : key}`) : t(`clipLength.${key}`);
   const topicProblem = activeWorkflow === "topic" ? topicIssue(topic) : null;
   const instructionsUsed = instructionsOffered ? instructions.trim().length : 0;
-  const instructionsTooLong = instructionsUsed > INSTRUCTIONS_MAX_CHARS;
+  const daxTimestampMode = activeWorkflow === "highlights" && /^DAX\s+(GUIDED|EXACT)\b/i.test(instructions.trim());
+  const instructionsLimit = daxTimestampMode ? 4000 : INSTRUCTIONS_MAX_CHARS;
+  const instructionsTooLong = instructionsUsed > instructionsLimit;
   const workflowInfo = workflowsInfo?.workflows.find((entry) => entry.id === activeWorkflow);
   const minSourceSeconds = workflowInfo?.min_source_seconds ?? MIN_SOURCE_SECONDS[activeWorkflow];
   const uploadMaxSeconds = billingSummary?.max_upload_duration_seconds ?? null;
@@ -876,7 +878,8 @@ export default function HomeApp() {
       return;
     }
     const sentInstructions = instructionsOffered ? requestInstructions.trim() : "";
-    if (sentInstructions.length > INSTRUCTIONS_MAX_CHARS) {
+    const sentLimit = activeWorkflow === "highlights" && /^DAX\s+(GUIDED|EXACT)\b/i.test(sentInstructions) ? 4000 : INSTRUCTIONS_MAX_CHARS;
+    if (sentInstructions.length > sentLimit) {
       setInstructionsOpen(true);
       return;
     }
@@ -1202,6 +1205,23 @@ export default function HomeApp() {
               </div>
             )}
 
+            {instructionsOffered && activeWorkflow === "highlights" && (
+              <div className="flex flex-wrap items-center gap-2 px-4 pb-2">
+                <span className="text-xs font-medium">Clip selection</span>
+                {(["Automatic", "Guided timestamps", "Exact timestamps"] as const).map((label, index) => {
+                  const selected = index === 0 ? !daxTimestampMode : new RegExp("^DAX " + (index === 1 ? "GUIDED" : "EXACT"), "i").test(instructions.trim());
+                  return <button key={label} type="button" aria-pressed={selected} disabled={controlsDisabled}
+                    className={cn("rounded-md border px-2 py-1 text-xs", selected && "border-foreground bg-muted")}
+                    onClick={() => {
+                      if (index === 0) { if (daxTimestampMode) setInstructions(""); return; }
+                      const header = index === 1 ? "DAX GUIDED 3" : "DAX EXACT";
+                      setInstructions(daxTimestampMode ? instructions.replace(/^DAX[^\n]*/i, header) : header + "\n");
+                      setInstructionsOpen(true);
+                    }}>{label}</button>;
+                })}
+                {daxTimestampMode && <p className="w-full text-xs text-muted-foreground">One range per line: 02:14 - 02:52 | optional title. Up to 20 clips, 60 seconds each. Guided mode prefers sentence and word boundaries within 3 seconds; change the header to DAX GUIDED 1, 5 or 10 for another tolerance.</p>}
+              </div>
+            )}
             {instructionsOffered && instructionsOpen && (
               <div className="relative flex items-start gap-2 pb-2 pl-[3.5rem] pr-3 sm:pl-[3.75rem] sm:pr-4">
                 <SourceBranch />
@@ -1212,7 +1232,7 @@ export default function HomeApp() {
                     ref={instructionsRef}
                     rows={1}
                     aria-label={t("instructions.chip")}
-                    maxLength={INSTRUCTIONS_MAX_CHARS}
+                    maxLength={instructionsLimit}
                     placeholder={t(`instructions.placeholder.${activeWorkflow}`)}
                     value={instructions}
                     onChange={(e) => setInstructions(e.target.value)}
@@ -1222,7 +1242,7 @@ export default function HomeApp() {
                   />
                   {instructionsUsed >= INSTRUCTIONS_COUNTER_FROM && (
                     <p className={cn("pb-1 text-right text-xs tabular-nums", instructionsTooLong ? "text-destructive" : "text-muted-foreground")}>
-                      {t("instructions.counter", { used: instructionsUsed, max: INSTRUCTIONS_MAX_CHARS })}
+                      {t("instructions.counter", { used: instructionsUsed, max: instructionsLimit })}
                     </p>
                   )}
                 </div>
