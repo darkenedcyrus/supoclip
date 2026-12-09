@@ -1,0 +1,46 @@
+import unittest
+
+from src.manual_timestamps import build_manual_segments, parse_manual_ranges
+
+
+class ManualTimestampsTest(unittest.TestCase):
+    def test_twenty_ranges(self):
+        _, _, ranges = parse_manual_ranges("DAX EXACT\n" + "\n".join(
+            f"{i:02}:00 - {i:02}:20 | Clip {i}" for i in range(20)))
+        self.assertEqual(len(ranges), 20)
+
+    def test_exact_preserves_fractional_range(self):
+        s = build_manual_segments("DAX EXACT\n00:01.250 - 00:03.750", None, 10)[0]
+        self.assertEqual(s["keep_ranges"], [[1.25, 3.75]])
+        self.assertTrue(s["planned"])
+        self.assertEqual(s["output_offsets"], [0.0])
+
+    def test_guided_prefers_complete_sentence(self):
+        words = {"words": [
+            {"start": 1000, "end": 1600, "text": "Hello"},
+            {"start": 1700, "end": 2200, "text": "world."},
+            {"start": 3000, "end": 3600, "text": "New"},
+            {"start": 3700, "end": 4200, "text": "sentence."},
+        ]}
+        s = build_manual_segments("DAX GUIDED 1\n00:01.300 - 00:02.100", words, 10)[0]
+        self.assertEqual(s["keep_ranges"], [[1.0, 2.2]])
+        self.assertEqual(s["text"], "Hello world.")
+
+    def test_missing_words_and_out_of_bounds_fail(self):
+        with self.assertRaises(ValueError):
+            build_manual_segments("DAX GUIDED\n00:01 - 00:05", None, 10)
+        with self.assertRaises(ValueError):
+            build_manual_segments("DAX EXACT\n00:01 - 00:11", None, 10)
+
+    def test_invalid_ranges(self):
+        for value in ("00:05 - 00:01", "00:00 - 01:01", "00:60 - 01:01"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                parse_manual_ranges("DAX EXACT\n" + value)
+
+    def test_maximum_count(self):
+        with self.assertRaises(ValueError):
+            parse_manual_ranges("DAX EXACT\n" + "\n".join(["00:01 - 00:05"] * 21))
+
+
+if __name__ == "__main__":
+    unittest.main()
