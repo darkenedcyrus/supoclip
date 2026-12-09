@@ -57,6 +57,9 @@ export async function POST(request: Request) {
     if (task.user_id !== userId || task.status !== "completed") return json({ error: "Only your completed tasks may be exported" }, 403);
     const youtube_id = youtubeId(task.source_url);
     if (!youtube_id) return json({ error: "Only original YouTube sources can be exported" }, 422);
+    const list = await fetchBackend("/tasks/" + task_id + "/clips", { userId, cache: "no-store" });
+    const clip = list.ok ? (await list.json()).clips?.find((c: {id:string}) => c.id === clip_id) : null;
+    const title = typeof clip?.hook_title === "string" ? clip.hook_title.slice(0,150) : "";
     const media = await fetchBackend("/tasks/" + task_id + "/clips/" + clip_id + "/file", { userId, cache: "no-store" });
     if (!media.ok || !media.body) return json({ error: "Local clip file unavailable" }, 422);
     const length = Number(media.headers.get("content-length") || 0);
@@ -80,6 +83,7 @@ export async function POST(request: Request) {
     form.set("youtube_id", youtube_id);
     form.set("clip_id", clip_id);
     form.set("revision", revision);
+    form.set("title", title);
     form.set("file", new Blob([new Uint8Array(bytes)], { type: "video/mp4" }), "short.mp4");
     const result = await fetch(process.env.DAX_EXPORT_WEBHOOK_URL!, {
       method: "POST", headers: { "X-Dax-Export-Key": process.env.DAX_EXPORT_KEY! },
