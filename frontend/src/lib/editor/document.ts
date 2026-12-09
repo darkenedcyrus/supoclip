@@ -282,7 +282,17 @@ export function trimHook(doc: EditDocument, edge: "start" | "end", seconds: numb
 }
 export const timecode = (time: number) =>
   `${Math.floor(Math.max(0, time) / 60)}:${(Math.max(0, time) % 60).toFixed(2).padStart(5, "0")}`;
-export const uid = () => crypto.randomUUID();
+export const uid = () => {
+  if (typeof globalThis.crypto.randomUUID === "function") {
+    return globalThis.crypto.randomUUID();
+  }
+  // getRandomValues is also available in insecure HTTP browser contexts.
+  const bytes = globalThis.crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+};
 export function outputSize(doc: EditDocument, width: number, height: number) {
   if (doc.framing.aspect === "vertical") return { width: 1080, height: 1920 };
   if (doc.framing.aspect === "square") return { width: 1080, height: 1080 };
