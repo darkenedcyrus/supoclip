@@ -36,6 +36,8 @@ services:
     environment:
       - NODE_ENV=${NODE_ENV:-development}
       - DAX_ARCHIVE_DATABASE_URL=${DAX_ARCHIVE_DATABASE_URL:-}
+      - DAX_EXPORT_WEBHOOK_URL=${DAX_EXPORT_WEBHOOK_URL:-}
+      - DAX_EXPORT_KEY=${DAX_EXPORT_KEY:-}
       - NEXT_TELEMETRY_DISABLED=1
       - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:8000}
       - BACKEND_INTERNAL_URL=http://backend:8000
