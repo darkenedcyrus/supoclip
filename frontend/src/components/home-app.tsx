@@ -16,6 +16,7 @@ import { EditIntensity, useEditStylesInfo } from "@/components/edit-intensity";
 import { OUTPUT_FORMATS, parseCreateSettings, type CreateSettings, type LengthWorkflow, type OutputFormat } from "@/lib/create-settings";
 import { VideoSourceIcon } from "@/components/video-source-icon";
 import { availableWorkflows, useWorkflowsInfo, WorkflowPicker } from "@/components/workflow-picker";
+import { DaxArchivePicker } from "@/components/dax-archive-picker";
 import { changedSettings, invalidSetting, WorkflowAdvancedSettings, type AdvancedValues } from "@/components/workflow-advanced";
 import { FONT_SEARCH_THRESHOLD, formatUploadLimit, getYouTubeThumbnailUrl, maxVideoUploadBytes, readVideoDuration, uploadVideoFile, validateVideoSourceUrl } from "@/lib/video-upload";
 import { AppShell } from "@/components/app/app-shell";
@@ -1128,6 +1129,12 @@ export default function HomeApp() {
               </div>
             )}
 
+            <DaxArchivePicker disabled={controlsDisabled} onSelect={(video) => {
+              attachFile(null);
+              changeUrl("https://www.youtube.com/watch?v=" + video.youtube_id);
+              setSourceSeconds(video.duration_seconds);
+            }} />
+
             <div data-tour="composer-source" className="flex items-start gap-3 p-3 pb-2 sm:p-4 sm:pb-2">
               {file ? (
                 <div className="flex min-w-0 flex-1 items-center gap-3 rounded-xl bg-muted/60 p-2 pr-3">
@@ -1230,7 +1237,7 @@ export default function HomeApp() {
                   <Textarea
                     id="workflow-instructions"
                     ref={instructionsRef}
-                    rows={1}
+                    rows={daxTimestampMode ? 5 : 1}
                     aria-label={t("instructions.chip")}
                     maxLength={instructionsLimit}
                     placeholder={t(`instructions.placeholder.${activeWorkflow}`)}
