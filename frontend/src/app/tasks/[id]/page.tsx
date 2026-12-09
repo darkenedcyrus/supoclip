@@ -72,7 +72,7 @@ import Link from "next/link";
 import { ClipTile, ClipFocus, ProcessingPanel, ProcessingSlots, EmptyState, clipProgressFromMessage, sourceTimestamp } from "@/components/app/clip-wall";
 import { orderedParts, seriesPartTotal, SeriesView, unfinishedSeries } from "@/components/app/series-view";
 import { HeroClipView } from "@/components/app/hero-clip-view";
-import { DaxDriveExport } from "@/components/dax-drive-export";
+import { DaxDriveExport, DaxDriveExportAll } from "@/components/dax-drive-export";
 import { DownloadAllButton } from "@/components/app/download-all-button";
 import { buildRecreateBody, createActionId, isWorkflowErrorCode, WorkflowFailure } from "@/components/app/workflow-failure";
 import { availableWorkflows, useWorkflowsInfo } from "@/components/workflow-picker";
@@ -1341,6 +1341,7 @@ export default function TaskPage() {
                 </div>
               ) : <span />}
               <div className="flex items-center gap-2">
+                {!readOnly && task.source_type === "youtube" && hasClips && <DaxDriveExportAll taskId={task.id} clips={clips} />}
                 <DownloadAllButton label={t("downloadAll")} hint={t("downloadAllHint")} busy={isDownloadingAll} onClick={() => void handleDownloadAll()} />
                 {formatSelect}
               </div>
