@@ -72,6 +72,7 @@ import Link from "next/link";
 import { ClipTile, ClipFocus, ProcessingPanel, ProcessingSlots, EmptyState, clipProgressFromMessage, sourceTimestamp } from "@/components/app/clip-wall";
 import { orderedParts, seriesPartTotal, SeriesView, unfinishedSeries } from "@/components/app/series-view";
 import { HeroClipView } from "@/components/app/hero-clip-view";
+import { DaxDriveExport } from "@/components/dax-drive-export";
 import { DownloadAllButton } from "@/components/app/download-all-button";
 import { buildRecreateBody, createActionId, isWorkflowErrorCode, WorkflowFailure } from "@/components/app/workflow-failure";
 import { availableWorkflows, useWorkflowsInfo } from "@/components/workflow-picker";
@@ -1022,13 +1023,16 @@ export default function TaskPage() {
   const renderingClip = (clip: Clip) => Boolean(clipJob && clipJobActive && (clipJob.clipIds === "all" || clipJob.clipIds.includes(clip.id)));
 
   const publishButton = (clip: Clip) => task?.status === "completed" && !renderingClip(clip) ? (
-    <ClipPublishButton
+    <div className="flex flex-wrap items-start gap-2">
+      <ClipPublishButton
       taskId={task.id}
       clip={clip}
       connections={socialConnections}
       providers={socialProviders}
       onChanged={loadSocialPosts}
     />
+      {!readOnly && task.source_type === "youtube" && <DaxDriveExport key={clip.id} taskId={task.id} clipId={clip.id} />}
+    </div>
   ) : null;
 
   const focusedRendering = focusedClip ? renderingClip(focusedClip) : false;
