@@ -38,13 +38,21 @@ def parse_manual_ranges(instructions: str, limit: int = MAX_RANGES):
         raise ValueError(f"Provide between 1 and {min(limit, MAX_RANGES)} timestamp ranges.")
     ranges = []
     for i, line in enumerate(lines[1:], 2):
-        match = ROW.fullmatch(line)
-        if not match:
-            raise ValueError(f"Invalid range on line {i}; use MM:SS - MM:SS | optional title.")
-        start, end = map(timestamp_seconds, match.group(1, 2))
-        if not 0 < end - start <= MAX_SECONDS:
-            raise ValueError(f"Line {i}: each clip must be longer than zero and at most 60 seconds.")
-        ranges.append((start, end, (match[3] or "").strip()))
+        body, _, title = line.partition("|")
+        parts = []
+        for piece in body.split("+"):
+            match = ROW.fullmatch(piece.strip())
+            if not match:
+                raise ValueError(f"Invalid range on line {i}; use MM:SS - MM:SS + MM:SS - MM:SS | optional title.")
+            start, end = map(timestamp_seconds, match.group(1, 2))
+            if not 0 < end - start <= MAX_SECONDS:
+                raise ValueError(f"Line {i}: invalid range duration.")
+            if parts and start < parts[-1][1]:
+                raise ValueError(f"Line {i}: ranges must be chronological and non-overlapping.")
+            parts.append((start, end))
+        if len(parts) > MAX_RANGES or sum(b-a for a,b in parts) > MAX_SECONDS:
+            raise ValueError(f"Line {i}: combined footage must be at most 60 seconds and 20 ranges.")
+        ranges.append((parts, title.strip()))
     return mode, tolerance, ranges
 
 
@@ -106,16 +114,27 @@ def build_manual_segments(instructions, transcript_data, duration, limit=MAX_RAN
     if not duration or not math.isfinite(duration) or duration <= 0:
         raise ValueError("Source duration is required for manual timestamps.")
     segments = []
-    for start, end, title in ranges:
-        if end > duration:
-            raise ValueError(f"Range {_label(start)}–{_label(end)} exceeds the source duration.")
-        a, b = _align(start, end, words, tolerance, duration) if mode == "guided" else (start, end)
+    for parts, title in ranges:
+        selected = []
+        for start, end in parts:
+            if end > duration:
+                raise ValueError(f"Range {_label(start)}–{_label(end)} exceeds the source duration.")
+            a, b = _align(start, end, words, tolerance, duration) if mode == "guided" else (start, end)
+            selected.append([a, b])
+        if any(selected[i][0] < selected[i-1][1] for i in range(1, len(selected))) or sum(b-a for a,b in selected) > MAX_SECONDS:
+            # Keep the requested cuts when independent boundary adjustments conflict.
+            selected = [list(pair) for pair in parts]
+        offsets = []
+        elapsed = 0.0
+        for a, b in selected:
+            offsets.append(elapsed)
+            elapsed += b-a
         segments.append({
-            "start_time": _label(a), "end_time": _label(b),
-            "source_ranges": [[a, b]], "keep_ranges": [[a, b]],
-            "planned": True, "output_offsets": [0.0], "range_groups": [0],
+            "start_time": _label(selected[0][0]), "end_time": _label(selected[-1][1]),
+            "source_ranges": selected, "keep_ranges": selected,
+            "planned": True, "output_offsets": offsets, "range_groups": list(range(len(selected))),
             "max_seconds": MAX_SECONDS, "required": True,
-            "text": " ".join(t for s, e, t in words if s < b and e > a),
+            "text": " ".join(t for a,b in selected for s,e,t in words if s < b and e > a),
             "reasoning": title or "Creator-selected timestamp",
             "relevance_score": 1.0,
         })
