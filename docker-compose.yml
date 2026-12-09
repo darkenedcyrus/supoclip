@@ -28,10 +28,14 @@ services:
         - POSTHOG_PROJECT_ID=${POSTHOG_PROJECT_ID:-}
         - POSTHOG_RELEASE_VERSION=${POSTHOG_RELEASE_VERSION:-}
     container_name: supoclip-frontend
+    networks:
+      - default
+      - content-os-net
     ports:
       - "${BIND_IP:-127.0.0.1}:${FRONTEND_PORT:-3001}:3107"
     environment:
       - NODE_ENV=${NODE_ENV:-development}
+      - DAX_ARCHIVE_DATABASE_URL=${DAX_ARCHIVE_DATABASE_URL:-}
       - NEXT_TELEMETRY_DISABLED=1
       - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:8000}
       - BACKEND_INTERNAL_URL=http://backend:8000
