@@ -142,7 +142,15 @@ def parse_workflow_request(data: dict, clip_length: str) -> WorkflowSpec:
     instructions = normalize_text(data.get("instructions"), keep_newlines=True)
     if not instructions:
         instructions = normalize_text(raw_options.get("instructions"), keep_newlines=True)
-    if len(instructions) > INSTRUCTIONS_MAX_CHARS:
+    from ..manual_timestamps import manual_mode, parse_manual_ranges
+    if workflow == "highlights" and manual_mode(instructions):
+        if len(instructions) > 4000:
+            raise WorkflowRequestError("INSTRUCTIONS_TOO_LONG", "Keep timestamp lists under 4000 characters.")
+        try:
+            parse_manual_ranges(instructions)
+        except ValueError as exc:
+            raise WorkflowRequestError("INVALID_MANUAL_TIMESTAMPS", str(exc)) from exc
+    elif len(instructions) > INSTRUCTIONS_MAX_CHARS:
         raise WorkflowRequestError(
             "INSTRUCTIONS_TOO_LONG", "Keep instructions under 500 characters."
         )
@@ -325,4 +333,5 @@ def workflows_info(allowed: frozenset[str]) -> dict[str, Any]:
         ],
         "topic_max_chars": TOPIC_MAX_CHARS,
         "instructions_max_chars": INSTRUCTIONS_MAX_CHARS,
+        "manual_timestamps_max_chars": 4000,
     }
