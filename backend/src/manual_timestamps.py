@@ -136,6 +136,8 @@ def build_manual_segments(instructions, transcript_data, duration, limit=MAX_RAN
             "max_seconds": MAX_SECONDS, "required": True,
             "text": " ".join(t for a,b in selected for s,e,t in words if s < b and e > a),
             "reasoning": title or "Creator-selected timestamp",
+            "hook_title": title or None,
+            "workflow_meta": {"burn_hook_title": False},
             "relevance_score": 1.0,
         })
     return segments
