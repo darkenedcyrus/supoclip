@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Tuple
 from ..clip_source_map import normalize_source_ranges
 from ..config import get_config
+import os
 import json
 import re
 import subprocess
