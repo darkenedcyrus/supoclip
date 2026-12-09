@@ -1803,7 +1803,7 @@ class VideoService:
 
         # Dax manual timestamp mode uses the existing instructions field so
         # the first release needs no database migration or new public endpoint.
-        from ..manual_timestamps import manual_mode, build_manual_segments
+        from ..manual_timestamps import manual_mode, build_manual_segments, verify_manual_segments
         if manual_mode(instructions):
             if progress_callback:
                 await progress_callback(50, "Aligning requested timestamps...", "processing")
@@ -1812,6 +1812,7 @@ class VideoService:
             data = await run_in_thread(load_cached_transcript_data, video_path)
             duration = float(file_duration or await run_in_thread(ffprobe_duration, video_path) or 0)
             segments = build_manual_segments(instructions, data, duration)
+            segments = await verify_manual_segments(instructions, data, duration, segments)
             # Let the normal source-range translation and materialization run.
             # Manual selections are locked after source timeline translation.
             return None, segments, len(segments), False
