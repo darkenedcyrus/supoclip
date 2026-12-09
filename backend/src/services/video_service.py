@@ -1801,6 +1801,21 @@ class VideoService:
         if should_cancel and await should_cancel():
             raise Exception("Task cancelled")
 
+        # Dax manual timestamp mode uses the existing instructions field so
+        # the first release needs no database migration or new public endpoint.
+        from ..manual_timestamps import manual_mode, build_manual_segments
+        if manual_mode(instructions):
+            if progress_callback:
+                await progress_callback(50, "Aligning requested timestamps...", "processing")
+            if checkpoint.get("segments"):
+                return None, list(checkpoint["segments"]), len(checkpoint["segments"]), True
+            data = await run_in_thread(load_cached_transcript_data, video_path)
+            duration = float(file_duration or await run_in_thread(ffprobe_duration, video_path) or 0)
+            segments = build_manual_segments(instructions, data, duration)
+            # Let the normal source-range translation and materialization run.
+            # Manual selections are locked after source timeline translation.
+            return None, segments, len(segments), False
+
         if progress_callback:
             await progress_callback(
                 50, "Analyzing content with AI...", "processing"
@@ -2442,7 +2457,11 @@ class VideoService:
 
             # The picture is only available now when analysis ran on audio.
             if workflow in ("highlights", "topic"):
-                if segments_json and not final_plan:
+                from ..manual_timestamps import manual_mode
+                manual_highlights = workflow == "highlights" and manual_mode(
+                    workflow_spec.options.instructions if workflow_spec is not None else ""
+                )
+                if segments_json and not final_plan and not manual_highlights:
                     try:
                         segments_json = await run_in_thread(
                             VideoService._drop_static_segments, video_path, segments_json
