@@ -2032,6 +2032,9 @@ class VideoService:
         selected segments are then moved onto the source's timeline, so every
         clip carries original-video seconds. See ``source_range.py``.
         """
+        from ..manual_timestamps import manual_mode
+        if source_range is not None and workflow_spec is not None and manual_mode(workflow_spec.options.instructions):
+            raise ValueError("Manual timestamps use the full source timeline; clear the source-range selection.")
         video_path: Optional[Path] = None
         audio_first = False
         checkpoint = dict(checkpoint or {})
