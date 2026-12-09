@@ -26,6 +26,32 @@ class ManualTimestampsTest(unittest.TestCase):
         self.assertEqual(s["keep_ranges"], [[1.0, 2.2]])
         self.assertEqual(s["text"], "Hello world.")
 
+    def test_guided_sixty_seconds_can_shorten(self):
+        words = {"words": [
+            {"start": 9800, "end": 10300, "text": "Previous."},
+            {"start": 10400, "end": 11000, "text": "Start"},
+            {"start": 69000, "end": 69600, "text": "end."},
+            {"start": 69800, "end": 70200, "text": "Next"},
+        ]}
+        segment = build_manual_segments("DAX GUIDED 3\n00:10 - 01:10", words, 90)[0]
+        self.assertEqual(segment["keep_ranges"], [[10.4,69.6]])
+        self.assertLessEqual(sum(b-a for a,b in segment["keep_ranges"]),60)
+
+    def test_guided_no_safe_pair_retains_requested_range(self):
+        words = {"words":[{"start":0,"end":100000,"text":"Overlap"}]}
+        segment = build_manual_segments("DAX GUIDED 1\n00:10 - 00:20", words, 100)[0]
+        self.assertEqual(segment["keep_ranges"],[[10,20]])
+
+    def test_guided_joined_ranges_fit_budget(self):
+        words = {"words":[{"start":0,"end":1000,"text":"Start."},
+                          {"start":29000,"end":31000,"text":"End."},
+                          {"start":40000,"end":41000,"text":"Next."},
+                          {"start":69000,"end":71000,"text":"Finish."}]}
+        segment = build_manual_segments("DAX GUIDED 3\n00:00 - 00:30 + 00:40 - 01:10",words,90)[0]
+        ranges=segment["keep_ranges"]
+        self.assertLessEqual(sum(b-a for a,b in ranges),60)
+        self.assertLessEqual(ranges[0][1],ranges[1][0])
+
     def test_missing_words_and_out_of_bounds_fail(self):
         with self.assertRaises(ValueError):
             build_manual_segments("DAX GUIDED\n00:01 - 00:05", None, 10)
