@@ -1215,6 +1215,17 @@ export default function HomeApp() {
             {instructionsOffered && activeWorkflow === "highlights" && (
               <div className="flex flex-wrap items-center gap-2 px-4 pb-2">
                 <span className="text-xs font-medium">Clip selection</span>
+                <details className="w-full rounded-md border px-3 py-2 text-xs">
+                  <summary className="cursor-pointer font-medium">Help: timestamp modes and examples</summary>
+                  <div className="mt-2 space-y-2 text-muted-foreground">
+                    <p><strong>Automatic:</strong> AI selects highlights from your video.</p>
+                    <p><strong>Guided:</strong> Your timestamps are preserved; cuts can extend outward to natural speech boundaries. Local Ollama reviews the nearby transcript by default.</p>
+                    <p><strong>Exact:</strong> Use your specified cuts without sentence adjustment or AI verification.</p>
+                    <p>Use 1, 3, 5 or 10 seconds of tolerance. Add NOAI to disable local verification. One Short per line; join chronological, non-overlapping ranges with +. Maximum 20 Shorts and 60 seconds of footage per Short.</p>
+                    <pre className="whitespace-pre-wrap rounded bg-muted p-2 text-foreground">{"DAX GUIDED 3\n07:35 - 07:54 + 08:20 - 08:43 | Microphone comparison\n04:10 - 04:55 | Low-cut filter"}</pre>
+                    <p>Other headers: DAX GUIDED 5 NOAI or DAX EXACT. If safe boundaries cannot fit the limits, reduce tolerance or use Exact.</p>
+                  </div>
+                </details>
                 {(["Automatic", "Guided timestamps", "Exact timestamps"] as const).map((label, index) => {
                   const selected = index === 0 ? !daxTimestampMode : new RegExp("^DAX " + (index === 1 ? "GUIDED" : "EXACT"), "i").test(instructions.trim());
                   return <button key={label} type="button" aria-pressed={selected} disabled={controlsDisabled}
