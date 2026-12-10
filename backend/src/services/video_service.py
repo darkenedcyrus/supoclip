@@ -2035,6 +2035,8 @@ class VideoService:
         clip carries original-video seconds. See ``source_range.py``.
         """
         from ..manual_timestamps import manual_mode
+        from ..dax_drive_source import (ArchiveSourceError, enabled as dax_drive_enabled,
+            fallback_enabled as dax_drive_fallback, fetch_archive_source)
         if source_range is not None and workflow_spec is not None and manual_mode(workflow_spec.options.instructions):
             raise ValueError("Manual timestamps use the full source timeline; clear the source-range selection.")
         video_path: Optional[Path] = None
@@ -2073,7 +2075,31 @@ class VideoService:
             if progress_callback:
                 await progress_callback(10, "Downloading video...", "processing")
 
-            if source_type == "youtube":
+            archive_source = None
+            manual_job = workflow_spec is not None and manual_mode(workflow_spec.options.instructions)
+            if source_type == "youtube" and manual_job and source_range is None and dax_drive_enabled():
+                try:
+                    archive_source = await fetch_archive_source(
+                        get_youtube_video_id(url), expected_revision=checkpoint.get("dax_archive_revision"),
+                        progress=progress_callback, should_cancel=should_cancel,
+                    )
+                except ArchiveSourceError:
+                    # Never change the source of a partially rendered task.
+                    if checkpoint.get("dax_archive_revision") or not dax_drive_fallback():
+                        raise
+                    logger.warning("Dax Drive source unavailable; explicitly enabled YouTube fallback")
+            if archive_source is not None:
+                video_path = archive_source.path
+                if checkpoint.get("dax_archive_revision") != archive_source.revision:
+                    if checkpoint.get("completed_positions"):
+                        raise ArchiveSourceError("Cannot change source media of a partially rendered task")
+                    # Never inherit YouTube timings or clip plans for a different media revision.
+                    await save_checkpoint({"dax_archive_revision": archive_source.revision,
+                        "transcript": None, "transcript_data": None, "analysis": None,
+                        "candidates": None, "segments": None, "workflow_final": None})
+                cached_transcript = None
+                cached_analysis_json = None
+            elif source_type == "youtube":
                 job_budget = ByteBudget(
                     getattr(runtime_config, "youtube_download_max_bytes", 2_000_000_000)
                 )
@@ -2254,6 +2280,12 @@ class VideoService:
 
             transcript = checkpoint.get("transcript") or cached_transcript
             transcript_data = checkpoint.get("transcript_data")
+            if archive_source is not None:
+                # Drive sidecar (or the exact same revision's local cache) is
+                # authoritative. Checkpoint text from another source is not.
+                archive_words = await run_in_thread(archive_source.restore_words, video_path)
+                transcript = archive_words["text"] if archive_words else None
+                transcript_data = None
             if transcript and isinstance(transcript_data, dict) and transcript_data.get("words"):
                 # The source cache may have expired or moved to another worker.
                 # Restore the original-source timings, not a stitched timeline.
@@ -2294,6 +2326,11 @@ class VideoService:
                     })
                     cached_analysis_json = None
 
+            if archive_source is not None:
+                # Save raw timings before optional AI proofreading or rendering.
+                # A failed upload fails this task; its local sidecar is reusable on retry.
+                await archive_source.persist_words(await run_in_thread(load_cached_transcript_data, video_path))
+
             # Commit paid work before any subsequent storage, analysis or download
             # can fail. The DB copy also repairs an absent word-timing sidecar.
             from ..media.transcription import proofread_cached_transcript
@@ -2315,7 +2352,8 @@ class VideoService:
                 await run_in_thread(MediaStorage().save_source_metadata, video_path)
             except Exception:
                 logger.warning("Source word timings retained locally for upload retry")
-            await run_in_thread(persist_cache_sidecar, video_path)
+            if archive_source is None:
+                await run_in_thread(persist_cache_sidecar, video_path)
 
             workflow = workflow_spec.workflow if workflow_spec is not None else "highlights"
             workflow_result: Optional[WorkflowResult] = None
