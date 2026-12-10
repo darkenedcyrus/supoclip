@@ -71,35 +71,52 @@ def _words(data):
     return sorted(out)
 
 
+def _sentence_end(token):
+    # Decimal numbers and common abbreviations are not sentence boundaries.
+    token = token.rstrip("\"'”’)]}")
+    if re.search(r"\d\.\d+$", token) or token.lower() in {
+        "mr.", "mrs.", "ms.", "dr.", "vs.", "e.g.", "i.e.", "etc.", "a.m.", "p.m."
+    } or re.fullmatch(r"(?:[A-Za-z]\.)+", token):
+        return False
+    return token.endswith((".", "!", "?", "…"))
+
+
 def _align(start, end, words, tolerance, duration, max_seconds=MAX_SECONDS):
-    # Candidate cuts include sentence edges first, then safe word edges.
-    # Never choose a point inside another word (overlapping speaker timestamps).
+    # Real word edges only. Prefer punctuation over silence, then word edges.
+    # Never replace a nearby complete sentence with an arbitrary gap or word.
     def safe(t):
         return not any(a + 1e-6 < t < b - 1e-6 for a, b, _ in words)
 
     def candidates(target, opening):
         result = []
-        if safe(target):
-            result.append((target, 1))
         for i, (a, b, token) in enumerate(words):
             t = a if opening else b
-            if abs(t - target) > tolerance or not safe(t):
+            if abs(t-target) > tolerance or not safe(t):
                 continue
             if opening:
-                sentence = i == 0 or words[i-1][2].endswith((".", "!", "?")) or a - words[i-1][1] >= .8
+                punct = i == 0 or _sentence_end(words[i-1][2])
+                pause = i > 0 and a-words[i-1][1] >= .8
             else:
-                sentence = token.endswith((".", "!", "?")) or i == len(words)-1 or words[i+1][0] - b >= .8
-            result.append((t, 0 if sentence else 1))
+                punct = i == len(words)-1 or _sentence_end(token)
+                pause = i < len(words)-1 and words[i+1][0]-b >= .8
+            result.append((t, 0 if punct else 1 if pause else 2))
         return result
 
     starts, ends = candidates(start, True), candidates(end, False)
-    pairs = [(a, b, sa + sb) for a, sa in starts
-             for b, sb in ends
-             if 0 <= a < b <= duration and b - a <= max_seconds + 1e-9 and b - a >= min(1.0, end-start)]
+    pairs = [(a, b, sa, sb) for a, sa in starts for b, sb in ends
+             if 0 <= a < b <= duration and b-a <= max_seconds+1e-9
+             and b-a >= min(1.0, end-start)]
     if not pairs:
-        logger.warning("Guided cut %s–%s has no safe boundary pair; retaining requested timestamps for manual review", _label(start), _label(end))
+        logger.warning("Guided cut %s–%s has no safe word-edge pair; retaining requested timestamps for manual review", _label(start), _label(end))
         return start, end
-    a, b, _ = min(pairs, key=lambda p: (p[2], abs(p[0]-start)+abs(p[1]-end), p[0], p[1]))
+    # Prefer complete edges; when equally close, trim rather than include
+    # unrelated speech. Never add padding across neighboring spoken words.
+    a, b, sa, sb = min(pairs, key=lambda p: (
+        max(p[2],p[3]), p[2]+p[3],
+        abs(p[0]-start)+abs(p[1]-end),
+        max(0,start-p[0])+max(0,p[1]-end), p[0], p[1]))
+    if sa or sb:
+        logger.info("Guided cut %s–%s uses non-punctuation boundary; review suggested", _label(a), _label(b))
     return a, b
 
 
@@ -155,11 +172,12 @@ async def verify_manual_segments(instructions, transcript_data, duration, segmen
     import asyncio
     import json
     import logging
+    import os
     import httpx
     from .config import get_config
 
     header = HEADER.fullmatch(instructions.strip().splitlines()[0].strip())
-    if not header or header[1].lower() != "guided" or header[3]:
+    if not header or header[1].lower() != "guided" or header[3] or os.getenv("DAX_AI_BOUNDARY_REVIEW", "false").lower() not in ("true", "1", "on"):
         return segments
     config = get_config()
     if not config.llm.startswith("ollama:"):
