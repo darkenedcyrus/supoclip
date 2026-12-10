@@ -972,6 +972,19 @@ async def prepare_editor(ctx, task_id: str, clip_id: str, filename: str):
             cached_source = (
                 await run_in_thread(storage.local_path, cache["video_path"]) if cache and cache.get("video_path") else None
             )
+            from ..dax_drive_source import is_archive_cache_path, fetch_archive_source
+            from ..youtube_utils import get_youtube_video_id
+            archive_revision = await service.checkpoint_repo.archive_revision(db, task_id)
+            if archive_revision:
+                # A clip must reopen against the exact archive bytes used to render it.
+                archive = await fetch_archive_source(
+                    get_youtube_video_id(source_url), expected_revision=archive_revision)
+                prepared_archive = await service.video_service.prepare_source(archive.path)
+                await run_in_thread(archive.restore_words, prepared_archive)
+                cached_source = prepared_archive
+            elif is_archive_cache_path(cached_source):
+                # A legacy YouTube job must not inherit a newer Drive source.
+                cached_source = None
             source_settings = await service._load_task_source_settings(task_id)
             caption_path = await run_in_thread(storage.local_path, clip["file_path"], metadata_only=True)
             caption_settings = load_clip_caption_settings(caption_path) or {}
