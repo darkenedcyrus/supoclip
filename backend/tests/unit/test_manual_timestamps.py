@@ -26,7 +26,7 @@ class ManualTimestampsTest(unittest.TestCase):
         self.assertEqual(s["keep_ranges"], [[1.0, 2.2]])
         self.assertEqual(s["text"], "Hello world.")
 
-    def test_guided_sixty_seconds_can_shorten(self):
+    def test_guided_sentence_alignment(self):
         words = {"words": [
             {"start": 9500, "end": 10300, "text": "Previous."},
             {"start": 10400, "end": 11000, "text": "Start"},
@@ -49,7 +49,7 @@ class ManualTimestampsTest(unittest.TestCase):
                           {"start":69000,"end":71000,"text":"Finish."}]}
         segment = build_manual_segments("DAX GUIDED 3\n00:00 - 00:30 + 00:40 - 01:10",words,90)[0]
         ranges=segment["keep_ranges"]
-        self.assertLessEqual(sum(b-a for a,b in ranges),60)
+        self.assertLessEqual(sum(b-a for a,b in ranges),180)
         self.assertLessEqual(ranges[0][1],ranges[1][0])
 
     def test_missing_words_and_out_of_bounds_fail(self):
@@ -59,7 +59,7 @@ class ManualTimestampsTest(unittest.TestCase):
             build_manual_segments("DAX EXACT\n00:01 - 00:11", None, 10)
 
     def test_invalid_ranges(self):
-        for value in ("00:05 - 00:01", "00:00 - 01:01", "00:60 - 01:01"):
+        for value in ("00:05 - 00:01", "00:00 - 03:00.001", "00:60 - 01:01"):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 parse_manual_ranges("DAX EXACT\n" + value)
 
@@ -71,9 +71,14 @@ class ManualTimestampsTest(unittest.TestCase):
         self.assertEqual(s["reasoning"], "Comparison")
 
     def test_invalid_joined_ranges(self):
-        for value in ("00:00 - 00:40 + 01:00 - 01:30", "00:10 - 00:20 + 00:15 - 00:25", "00:10 - 00:20 +"):
+        for value in ("00:00 - 02:00 + 03:00 - 04:01", "00:10 - 00:20 + 00:15 - 00:25", "00:10 - 00:20 +"):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 parse_manual_ranges("DAX EXACT\n" + value)
+
+    def test_three_minutes(self):
+        s = build_manual_segments('DAX EXACT\n00:00 - 03:00 | Tutorial', None, 200)[0]
+        self.assertEqual(s['max_seconds'], 180)
+        self.assertEqual(s['keep_ranges'], [[0, 180]])
 
     def test_maximum_count(self):
         with self.assertRaises(ValueError):
