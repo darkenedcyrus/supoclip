@@ -333,7 +333,10 @@ class TaskService(ClipEditingMixin):
             # Never copy exact Drive timings into the generic YouTube cache.
             # Retain the checked source and raw timing sidecar for future jobs.
             audio = video_path.with_name(f"{video_path.stem}.transcription.mp3")
-            audio.unlink(missing_ok=True)
+            try:
+                audio.unlink(missing_ok=True)
+            except OSError:
+                logger.warning("Could not remove temporary archive transcription audio")
             return
 
         if source_type == "youtube":
@@ -611,6 +614,11 @@ class TaskService(ClipEditingMixin):
             cache_key = self._build_cache_key(
                 url, source_type, processing_mode, download_quality, source_range
             )
+            from ..manual_timestamps import manual_mode
+            from ..dax_drive_source import enabled as dax_drive_enabled
+            if source_type == "youtube" and dax_drive_enabled() and manual_mode(spec.options.instructions):
+                # Keep archive media/transcript analysis isolated from ordinary YouTube jobs.
+                cache_key = hashlib.sha256((cache_key + ":dax-drive-v1").encode()).hexdigest()
             if spec.legacy:
                 analysis_cache_key = self._build_analysis_cache_key(cache_key, clip_length)
             else:
