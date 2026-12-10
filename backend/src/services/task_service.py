@@ -328,6 +328,14 @@ class TaskService(ClipEditingMixin):
         if not video_path:
             return
 
+        from ..dax_drive_source import is_archive_cache_path
+        if is_archive_cache_path(video_path):
+            # Never copy exact Drive timings into the generic YouTube cache.
+            # Retain the checked source and raw timing sidecar for future jobs.
+            audio = video_path.with_name(f"{video_path.stem}.transcription.mp3")
+            audio.unlink(missing_ok=True)
+            return
+
         if source_type == "youtube":
             try:
                 video_id = extract_video_id(url)
