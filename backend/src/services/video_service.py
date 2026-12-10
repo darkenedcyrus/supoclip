@@ -2270,6 +2270,15 @@ class VideoService:
                 and getattr(runtime_config, "transcription_provider", "assemblyai") != "youtube_captions"
                 and not (load_cached_transcript_data(video_path) or {}).get("words")
             )
+            # The canonical source sidecar can survive even when database text
+            # is absent (e.g. a new task for an already downloaded video).
+            # Reuse it only for the same prepared source path.
+            if not transcript and source_type == "youtube" and source_range is None and workflow_spec is not None and manual_mode(workflow_spec.options.instructions):
+                cached_words = await run_in_thread(load_cached_transcript_data, video_path)
+                if isinstance(cached_words, dict) and cached_words.get("words") and isinstance(cached_words.get("text"), str) and cached_words["text"].strip():
+                    transcript = cached_words["text"]
+                    needs_word_timings = False
+                    logger.info("Reusing source word-timing sidecar for manual timestamps")
             if not transcript or needs_word_timings:
                 transcript = await VideoService.generate_transcript(
                     video_path,
@@ -2287,7 +2296,14 @@ class VideoService:
             # Commit paid work before any subsequent storage, analysis or download
             # can fail. The DB copy also repairs an absent word-timing sidecar.
             from ..media.transcription import proofread_cached_transcript
-            await proofread_cached_transcript(video_path)
+            import os
+            manual_job = workflow_spec is not None and manual_mode(workflow_spec.options.instructions)
+            if not manual_job or os.getenv("DAX_RENDER_PROOFREAD", "false").lower() in ("true", "1", "on"):
+                if progress_callback:
+                    await progress_callback(40, "Checking transcript proofreading cache...", "processing")
+                await proofread_cached_transcript(video_path)
+            else:
+                logger.info("Skipping full transcript AI proofreading for Dax manual render")
             await save_checkpoint({
                 "transcript": transcript,
                 "transcript_data": await run_in_thread(load_cached_transcript_data, video_path),
