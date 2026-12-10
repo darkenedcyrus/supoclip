@@ -218,8 +218,8 @@ def _whisper_result_to_transcript_data(whisper_result: Dict[str, Any]) -> Dict[s
         seg_words = [
             {
                 "text": w.get("word", w.get("text", "")),
-                "start": int(w["start"] * 1000) if isinstance(w.get("start"), float) else int(w.get("start", 0)),
-                "end": int(w["end"] * 1000) if isinstance(w.get("end"), float) else int(w.get("end", 0)),
+                "start": round(float(w.get("start", 0)) * 1000),
+                "end": round(float(w.get("end", 0)) * 1000),
                 "confidence": w.get("probability", w.get("confidence", 1.0)),
                 "speaker": None,
             }
