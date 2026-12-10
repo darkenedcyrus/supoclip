@@ -2077,6 +2077,8 @@ class VideoService:
 
             archive_source = None
             manual_job = workflow_spec is not None and manual_mode(workflow_spec.options.instructions)
+            if checkpoint.get("dax_archive_revision") and not dax_drive_enabled():
+                raise ArchiveSourceError("This task is bound to a Drive archive; re-enable Dax Drive sources before retrying")
             if source_type == "youtube" and manual_job and source_range is None and dax_drive_enabled():
                 try:
                     archive_source = await fetch_archive_source(
@@ -2348,11 +2350,11 @@ class VideoService:
             })
 
             # Preserve paid word timings before any analysis/cancellation path.
-            try:
-                await run_in_thread(MediaStorage().save_source_metadata, video_path)
-            except Exception:
-                logger.warning("Source word timings retained locally for upload retry")
             if archive_source is None:
+                try:
+                    await run_in_thread(MediaStorage().save_source_metadata, video_path)
+                except Exception:
+                    logger.warning("Source word timings retained locally for upload retry")
                 await run_in_thread(persist_cache_sidecar, video_path)
 
             workflow = workflow_spec.workflow if workflow_spec is not None else "highlights"
