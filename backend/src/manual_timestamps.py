@@ -15,7 +15,7 @@ HEADER = re.compile(r"^DAX (GUIDED|EXACT)(?:\s+([135]|10))?(?:\s+(NOAI))?$", re.
 STAMP = r"(?:\d+:)?\d{1,3}:\d{2}(?:\.\d{1,3})?"
 ROW = re.compile(rf"^({STAMP})\s*[-–—]\s*({STAMP})(?:\s*\|\s*(.*))?$")
 MAX_RANGES = 20
-MAX_SECONDS = 60.0
+MAX_SECONDS = 180.0
 
 
 def manual_mode(instructions: str | None) -> bool:
@@ -54,8 +54,8 @@ def parse_manual_ranges(instructions: str, limit: int = MAX_RANGES):
             if parts and start < parts[-1][1]:
                 raise ValueError(f"Line {i}: ranges must be chronological and non-overlapping.")
             parts.append((start, end))
-        if len(parts) > MAX_RANGES or sum(b-a for a,b in parts) > MAX_SECONDS:
-            raise ValueError(f"Line {i}: combined footage must be at most 60 seconds and 20 ranges.")
+        if len(parts) > MAX_RANGES or round(sum(b-a for a,b in parts)*1000) > MAX_SECONDS*1000:
+            raise ValueError(f"Line {i}: combined footage must be at most 180 seconds and 20 ranges.")
         ranges.append((parts, title.strip()))
     return mode, tolerance, ranges
 
