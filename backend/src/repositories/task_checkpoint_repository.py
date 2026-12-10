@@ -26,6 +26,14 @@ def checkpoint_input_key(url: str, source_type: str, processing_mode: str,
 
 class TaskCheckpointRepository:
     @staticmethod
+    async def archive_revision(db: AsyncSession, task_id: str) -> str | None:
+        result = await db.execute(text("""
+            SELECT payload->>'dax_archive_revision' FROM task_processing_checkpoints
+            WHERE task_id = :task_id
+        """), {"task_id": task_id})
+        return result.scalar_one_or_none()
+
+    @staticmethod
     async def get(db: AsyncSession, task_id: str, input_key: str) -> dict[str, Any]:
         result = await db.execute(text("""
             SELECT payload FROM task_processing_checkpoints
