@@ -1,0 +1,41 @@
+"""Small deterministic Dax glossary. Never modifies the archived transcript."""
+import re
+import os
+
+CANONICAL = {x.casefold(): x for x in (
+    "FIFINE", "AMX3", "AM8", "Elgato", "Lightstream", "Xsolla", "OBS", "PS5", "XLR",
+)}
+def correct_words(words, title=""):
+    if os.getenv("DAX_CAPTION_GLOSSARY","true").lower() not in ("true","1","on"):
+        return words
+    output = [dict(w) for w in words]
+    tokens = [str(w.get("text","")) for w in output]
+    for i, token in enumerate(tokens):
+        match = re.fullmatch(r"(\W*)([\w-]+)(\W*)", token)
+        if not match:
+            continue
+        pre, body, post = match.groups()
+        corrected = CANONICAL.get(body.casefold(),body)
+        before = " ".join(tokens[max(0,i-3):i]).lower()
+        after = " ".join(tokens[i+1:i+4]).lower()
+        # Only strong local cues. "heavy bass" alone is genuinely ambiguous.
+        if body.lower() == "bass" and (
+            re.search(r"\b(?:stand|weighted|metal|rubber|desk|stable|sturdy)\s*$",before)
+            or re.match(r"\s*(?:of (?:the |this )?stand|plate|weight|of (?:the |this )?microphone stand)\b",after)
+        ):
+            corrected = "base"
+        elif body.lower() == "base" and (
+            re.search(r"\b(?:deep|low-end|boosted|more|less)\s*$",before)
+            and re.search(r"\b(?:sound|audio|frequency|frequencies|treble|eq|response)\b",before+" "+after)
+            or re.match(r"\s*(?:frequencies|frequency|response|boost)\b",after)
+        ):
+            corrected = "bass"
+        output[i]["text"] = pre+corrected+post
+    return output
+
+def correct_title(title):
+    if os.getenv("DAX_CAPTION_GLOSSARY","true").lower() not in ("true","1","on"):
+        return title
+    title = re.sub(r"\b(?:heavy|weighted|metal|sturdy)\s+bass(?=\s*(?:&|and)\s*[^|]{0,40}\bstand\b)",
+                   lambda m: re.sub(r"bass$", "Base" if m.group().endswith("Bass") else "base",m.group(),flags=re.I),title,flags=re.I)
+    return re.sub(r"\b[\w-]+\b",lambda m: CANONICAL.get(m.group().casefold(),m.group()),title)
