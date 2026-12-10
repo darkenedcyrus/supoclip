@@ -928,7 +928,11 @@ def cleanup_downloaded_files(video_id: str, source_path: Optional[Path] = None):
     can be removed once clips have been rendered.
     """
     from .youtube_source import WORK_DIRNAME, is_preserved_cache_path, is_youtube_work_path
+    from .dax_drive_source import is_archive_cache_path
 
+    if is_archive_cache_path(source_path):
+        logger.info("Keeping exact archive cache for %s", video_id)
+        return
     if is_preserved_cache_path(source_path):
         logger.info("Keeping cached YouTube source for %s", video_id)
         return
