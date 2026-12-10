@@ -441,6 +441,7 @@ def build_hook_title_ass(
     time_map: Optional[TimeMap] = None,
     center_y: Optional[float] = None,
     heavy: bool = False,
+    dax_static: bool = False,
 ) -> Tuple[str, List[str]]:
     """Build the (style_line, dialogue_events) for a burned-in hook title.
 
@@ -472,7 +473,10 @@ def build_hook_title_ass(
     # still does not fit (a long compound word, or two long lines) shrinks
     # below the preferred size so it is not clipped at the frame edge.
     base_px = min(96, max(caption_font_px + 8, int(round(caption_font_px * 1.35))))
-    if heavy:
+    if dax_static:
+        base_px = max(32, round(video_width * .068))
+        primary, uppercase, title_text = "&H00FFFFFF", False, hook_title
+    elif heavy:
         base_px = max(30, int(round(min(video_width, video_height) * HOOK_HEAVY_SIZE_FRAC)))
         font_name = ass_font_name(HOOK_HEAVY_FONT) if find_font_path(HOOK_HEAVY_FONT) else font_name
         primary, uppercase, title_text = "&H00FFFFFF", False, hook_title
@@ -512,6 +516,10 @@ def build_hook_title_ass(
         border_style, outline, back_color = 1, "&H00000000", "&H80000000"
         outline_px, shadow_px = max(3, round(hook_px * 0.065)), 0
         highlight = hex_to_ass_color(hook_heavy_accent(template), "#FFE45C")
+    if dax_static:
+        primary = highlight = "&H00FFFFFF"
+        border_style, outline, back_color = 1, "&H00000000", "&H80000000"
+        outline_px, shadow_px = max(3, round(hook_px * .055)), 2
     margin_v = max(48, int(video_height * HOOK_TITLE_TOP_MARGIN_FRAC))
 
     style_line = (
@@ -551,6 +559,9 @@ def build_hook_title_ass(
         entrance += f"\\an2\\pos({video_width // 2},{round(video_height * position_y)})"
     if template.get("word_pop", True):
         entrance += f"\\fscx90\\fscy90\\t(0,{round(fade_in * 1000)},\\fscx100\\fscy100)"
+    if dax_static:
+        start, end = 0.0, output_duration
+        entrance = f"\\an5\\pos({video_width // 2},{round(video_height * .20)})"
     if time_map is not None:
         start, end = time_map(start), time_map(end)
     events = [
@@ -649,6 +660,7 @@ def build_assemblyai_ass_subtitles(
     time_map: Optional[TimeMap] = None,
     censor_spans: Optional[Sequence[Tuple[float, float]]] = None,
     drop_screen_words: bool = False,
+    dax_manual_text: bool = False,
 ) -> bool:
     """Generate animated word-synced ASS subtitles from cached AssemblyAI words.
 
@@ -714,6 +726,10 @@ def build_assemblyai_ass_subtitles(
     if not relevant_words and not hook_title and not point_labels:
         logger.warning("No words or hook title available for ASS subtitles")
         return False
+    if dax_manual_text:
+        from .dax_text import correct_words
+        if caption_words is None:
+            relevant_words = correct_words(relevant_words, hook_title or "")
     if censor_spans:
         relevant_words = censored_words(relevant_words, censor_spans)
 
@@ -810,6 +826,7 @@ def build_assemblyai_ass_subtitles(
                 0.94 if position_y_override is not None and position_y_override < .4 else None),
             editor_style=hook_editor_style,
             heavy=hook_heavy,
+            dax_static=dax_manual_text and video_height > video_width,
             **({"time_map": time_map} if time_map is not None else {}),
             center_y=hook_center_y,
         )
