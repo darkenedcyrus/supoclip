@@ -285,6 +285,7 @@ def create_optimized_clip(
     point_labels: Optional[List[Dict[str, Any]]] = None,
     fx: Optional["FxRenderInput"] = None,
     caption_override: Optional[Dict[str, Any]] = None,
+    dax_manual_text: bool = False,
 ) -> bool:
     """Create clip with optional subtitles. output_format: 'vertical' (9:16) or 'original' (keep source size).
 
@@ -532,7 +533,8 @@ def create_optimized_clip(
                     # A game writes its characters' lines on the screen; captions would say them twice.
                     **({"drop_screen_words": True} if include_captions and plan_report.get("kind") == "gaming" else {}),
                     # Only stacked interview openings move the hook title.
-                    **_interview_hook_kwargs(plan_report),
+                    **(_interview_hook_kwargs(plan_report) if not dax_manual_text else {}),
+                    **({"dax_manual_text": True} if dax_manual_text else {}),
                     # A Dynamic edits clip rendered without the drawing stage: heavy outlined type, no boxes.
                     **({"hook_heavy": True} if fx is not None else {}),
                 )
@@ -1425,6 +1427,7 @@ def create_clips_from_segments(
                 output_format,
                 keep_ranges,
                 hook_title=burned_hook_title(segment),
+                dax_manual_text=bool((segment.get("workflow_meta") or {}).get("dax_manual_text")),
                 extend_to_sentence=False,
                 layout_report=layout_report,
                 broll_overlays=segment.get("broll_overlays"),
