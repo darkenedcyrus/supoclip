@@ -5,6 +5,7 @@ No model calls, network requests or media mutations. Word sidecar times are ms.
 from __future__ import annotations
 
 import math
+import os
 import re
 import logging
 
@@ -136,6 +137,8 @@ def build_manual_segments(instructions, transcript_data, duration, limit=MAX_RAN
         raise ValueError("Source duration is required for manual timestamps.")
     segments = []
     for parts, title in ranges:
+        from .media.dax_text import correct_title
+        title = correct_title(title)
         selected = []
         # Allocate remaining duration across ranges; preserve room for later ranges.
         for index, (start, end) in enumerate(parts):
@@ -161,7 +164,7 @@ def build_manual_segments(instructions, transcript_data, duration, limit=MAX_RAN
             "text": " ".join(t for a,b in selected for s,e,t in words if s < b and e > a),
             "reasoning": title or "Creator-selected timestamp",
             "hook_title": title or None,
-            "workflow_meta": {"burn_hook_title": False},
+            "workflow_meta": {"burn_hook_title": bool(title) and os.getenv("DAX_HEADLINE", "true").lower() in ("true", "1", "on"), "dax_manual_text": True},
             "relevance_score": 1.0,
         })
     return segments
