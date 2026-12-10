@@ -1,0 +1,1884 @@
+{
+  "source": "Notion Gear Library public view",
+  "snapshot": "2026-12-10",
+  "items": [
+    {
+      "name": "FIFINE AMX3",
+      "brand": "FIFINE",
+      "video": "okQKNIlIUTA",
+      "id": "GEAR-000340"
+    },
+    {
+      "name": "Elgato Wave Go",
+      "brand": "Elgato",
+      "video": "8TLx9tFnQzE",
+      "id": "GEAR-000339"
+    },
+    {
+      "name": "Elgato Facecam 4K",
+      "brand": "Elgato",
+      "video": "mDs4UonifNk",
+      "id": "GEAR-000338"
+    },
+    {
+      "name": "Elgato Wave XLR Mark II",
+      "brand": "Elgato",
+      "video": "PLlrzzD5PP4",
+      "id": "GEAR-000337"
+    },
+    {
+      "name": "Elgato Facecam Neo",
+      "brand": "Elgato",
+      "video": "gcsN5pHWJjY",
+      "id": "GEAR-000336"
+    },
+    {
+      "name": "FIFINE K688",
+      "brand": "FIFINE",
+      "video": "3FLlT3LvmtY",
+      "id": "GEAR-000335"
+    },
+    {
+      "name": "Razer Kiyo V2 Pro",
+      "brand": "Razer",
+      "video": "jKj0BBUfcoM",
+      "id": "GEAR-000334"
+    },
+    {
+      "name": "Elgato Wave DX",
+      "brand": "Elgato",
+      "video": "RHpDPbbSbmc",
+      "id": "GEAR-000333"
+    },
+    {
+      "name": "Elgato Wave:3 Mark II",
+      "brand": "Elgato",
+      "video": "p4ImTQB3Ibc",
+      "id": "GEAR-000332"
+    },
+    {
+      "name": "Elgato Wave XLR Dock Mark II",
+      "brand": "Elgato",
+      "video": "5osHIhkluV8",
+      "id": "GEAR-000331"
+    },
+    {
+      "name": "Shure SM7B",
+      "brand": "Shure",
+      "video": "p4ImTQB3Ibc",
+      "id": "GEAR-000330"
+    },
+    {
+      "name": "Elgato Wave XLR Pro",
+      "brand": "Elgato",
+      "video": "txgcXzwsVkc",
+      "id": "GEAR-000329"
+    },
+    {
+      "name": "FIFINE AmpliGame V3 Capture Card",
+      "brand": "FIFINE",
+      "video": "rz6gxc9u4Y8",
+      "id": "GEAR-000328"
+    },
+    {
+      "name": "FIFINE AM8",
+      "brand": "FIFINE",
+      "video": "8ZNPP_4XNpY",
+      "id": "GEAR-000327"
+    },
+    {
+      "name": "Lewitt Ray",
+      "brand": "Lewitt",
+      "video": "p4ImTQB3Ibc",
+      "id": "GEAR-000326"
+    },
+    {
+      "name": "Elgato Wave Link 3.0",
+      "brand": "Elgato",
+      "video": "TQucFd6-OHg",
+      "id": "GEAR-000325"
+    },
+    {
+      "name": "FIFINE K669D",
+      "brand": "FIFINE",
+      "video": "yHuPNBtAOmw",
+      "id": "GEAR-000324"
+    },
+    {
+      "name": "Elgato 4K X",
+      "brand": "Elgato",
+      "video": "rz6gxc9u4Y8",
+      "id": "GEAR-000323"
+    },
+    {
+      "name": "HyperX QuadCast 2S",
+      "brand": "HyperX",
+      "video": "ndV0m4UmZ94",
+      "id": "GEAR-000322"
+    },
+    {
+      "name": "Elgato Wave:3 (Original)",
+      "brand": "Elgato",
+      "video": "kj4HaD45kD8",
+      "id": "GEAR-000321"
+    },
+    {
+      "name": "EMEET Nova 4K",
+      "brand": "EMEET",
+      "video": "A6_hT40zS_8",
+      "id": "GEAR-000320"
+    },
+    {
+      "name": "Joby Wavo Mic Arm",
+      "brand": "Joby",
+      "video": "k18DYmbQy38",
+      "id": "GEAR-000319"
+    },
+    {
+      "name": "FIFINE BM88 LP",
+      "brand": "FIFINE",
+      "video": "k18DYmbQy38",
+      "id": "GEAR-000318"
+    },
+    {
+      "name": "SteelSeries Sonar",
+      "brand": "SteelSeries",
+      "video": "HTUkVVaGPyA",
+      "id": "GEAR-000317"
+    },
+    {
+      "name": "FIFINE AmpliGame SC8",
+      "brand": "FIFINE",
+      "video": "Sx34sQTGLkg",
+      "id": "GEAR-000316"
+    },
+    {
+      "name": "Maono BA92 LP",
+      "brand": "Maono",
+      "video": "k18DYmbQy38",
+      "id": "GEAR-000315"
+    },
+    {
+      "name": "RØDE DS2",
+      "brand": "RØDE",
+      "video": "k18DYmbQy38",
+      "id": "GEAR-000314"
+    },
+    {
+      "name": "HyperX QuadCast 2",
+      "brand": "HyperX",
+      "video": "e2qTELdPpM8",
+      "id": "GEAR-000313"
+    },
+    {
+      "name": "InnoGear Low-Profile Mic Arm",
+      "brand": "InnoGear",
+      "video": "k18DYmbQy38",
+      "id": "GEAR-000312"
+    },
+    {
+      "name": "Bilione Desktop Mic Stand",
+      "brand": "Bilione",
+      "video": "k18DYmbQy38",
+      "id": "GEAR-000311"
+    },
+    {
+      "name": "FIFINE BM66",
+      "brand": "FIFINE",
+      "video": "k18DYmbQy38",
+      "id": "GEAR-000310"
+    },
+    {
+      "name": "FIFINE HD18 Lite",
+      "brand": "FIFINE",
+      "video": "9JwQG3eq23M",
+      "id": "GEAR-000309"
+    },
+    {
+      "name": "FIFINE H19",
+      "brand": "FIFINE",
+      "video": "9JwQG3eq23M",
+      "id": "GEAR-000308"
+    },
+    {
+      "name": "Steam Deck OLED",
+      "brand": "Valve",
+      "video": "Dds0kVIDxuU",
+      "id": "GEAR-000307"
+    },
+    {
+      "name": "FIFINE H18V Lite",
+      "brand": "FIFINE",
+      "video": "9JwQG3eq23M",
+      "id": "GEAR-000306"
+    },
+    {
+      "name": "Razer Kiyo V2",
+      "brand": "Razer",
+      "video": "Lr4SPwrUuZ0",
+      "id": "GEAR-000305"
+    },
+    {
+      "name": "Razer Kiyo V2X",
+      "brand": "Razer",
+      "video": "Lr4SPwrUuZ0",
+      "id": "GEAR-000304"
+    },
+    {
+      "name": "FIFINE H13",
+      "brand": "FIFINE",
+      "video": "SmIviTvE6c8",
+      "id": "GEAR-000303"
+    },
+    {
+      "name": "FIFINE AmpliGame D6",
+      "brand": "FIFINE",
+      "video": "eXAe071ZzsE",
+      "id": "GEAR-000302"
+    },
+    {
+      "name": "Razer Seiren V3 Chroma",
+      "brand": "Razer",
+      "video": "MvNEduCpX7U",
+      "id": "GEAR-000301"
+    },
+    {
+      "name": "Maono PD200W",
+      "brand": "Maono",
+      "video": "nKu4ssbRT6M",
+      "id": "GEAR-000300"
+    },
+    {
+      "name": "HyperX Cloud Flight 2 Wireless",
+      "brand": "HyperX",
+      "video": "OY8iyARl1sU",
+      "id": "GEAR-000299"
+    },
+    {
+      "name": "FIFINE AM8 Pro T",
+      "brand": "FIFINE",
+      "video": "Szr1GEnujoU",
+      "id": "GEAR-000298"
+    },
+    {
+      "name": "AVerMedia CamStream 4K BU113G2",
+      "brand": "AVerMedia",
+      "video": "z7TmcIAz3KE",
+      "id": "GEAR-000297"
+    },
+    {
+      "name": "AVerMedia Elite Go GC313 Pro",
+      "brand": "AVerMedia",
+      "video": "ge1IpO7EcpU",
+      "id": "GEAR-000296"
+    },
+    {
+      "name": "HyperX SoloCast 2",
+      "brand": "HyperX",
+      "video": "sXbmgQGPYgw",
+      "id": "GEAR-000295"
+    },
+    {
+      "name": "Elgato Voice Focus",
+      "brand": "Elgato",
+      "video": "3ynS8omtroE",
+      "id": "GEAR-000294"
+    },
+    {
+      "name": "FIFINE Tank 1",
+      "brand": "FIFINE",
+      "video": "W-ZINGQRXcs",
+      "id": "GEAR-000293"
+    },
+    {
+      "name": "Elgato Prompter XL",
+      "brand": "Elgato",
+      "video": "d97cvnvpbHQ",
+      "id": "GEAR-000292"
+    },
+    {
+      "name": "SteelSeries Arctis GameBuds",
+      "brand": "SteelSeries",
+      "video": "JJ15HBVDfRQ",
+      "id": "GEAR-000291"
+    },
+    {
+      "name": "RIG R5 Spear Pro HS",
+      "brand": "RIG",
+      "video": "WMJY-0q6MU8",
+      "id": "GEAR-000290"
+    },
+    {
+      "name": "FIFINE Tank 2",
+      "brand": "FIFINE",
+      "video": "jeq98BEmoI8",
+      "id": "GEAR-000289"
+    },
+    {
+      "name": "YoloLiv YoloCam S3",
+      "brand": "YoloLiv",
+      "video": "t5f0qMkVmXk",
+      "id": "GEAR-000288"
+    },
+    {
+      "name": "HyperX FlipCast",
+      "brand": "HyperX",
+      "video": "X-WDo0Yxj38",
+      "id": "GEAR-000287"
+    },
+    {
+      "name": "Elgato Stream Deck Mk. II",
+      "brand": "Elgato",
+      "video": "",
+      "id": "GEAR-000286"
+    },
+    {
+      "name": "FIFINE AmpliGame Capture Card (1080p60 model)",
+      "brand": "FIFINE",
+      "video": "aMGYRYtwlNk",
+      "id": "GEAR-000285"
+    },
+    {
+      "name": "Donner VPM-20",
+      "brand": "Donner",
+      "video": "Qz7oJuPYi00",
+      "id": "GEAR-000284"
+    },
+    {
+      "name": "HyperX Cloud III Wireless",
+      "brand": "HyperX",
+      "video": "8uzlRezJao8",
+      "id": "GEAR-000283"
+    },
+    {
+      "name": "Elgato Prompter",
+      "brand": "Elgato",
+      "video": "cNo2V2_Lll8",
+      "id": "GEAR-000282"
+    },
+    {
+      "name": "Antlion Audio ModMic USB 2",
+      "brand": "Antlion Audio",
+      "video": "gAM6238sM0s",
+      "id": "GEAR-000281"
+    },
+    {
+      "name": "FIFINE A20 Speakers",
+      "brand": "FIFINE",
+      "video": "XsuQE7v-KZc",
+      "id": "GEAR-000280"
+    },
+    {
+      "name": "AVerMedia Live Gamer Ultra S (GC553 Pro)",
+      "brand": "AVerMedia",
+      "video": "BRSzddGYGzA",
+      "id": "GEAR-000279"
+    },
+    {
+      "name": "Elgato Stream Deck +",
+      "brand": "Elgato",
+      "video": "cNo2V2_Lll8",
+      "id": "GEAR-000278"
+    },
+    {
+      "name": "HP Omen Transcend 14",
+      "brand": "HP Omen",
+      "video": "cPTdlVj3m4s",
+      "id": "GEAR-000277"
+    },
+    {
+      "name": "Antlion Audio ModMic Uni 2",
+      "brand": "Antlion Audio",
+      "video": "gAM6238sM0s",
+      "id": "GEAR-000276"
+    },
+    {
+      "name": "FIFINE X3 Wireless Headphones",
+      "brand": "FIFINE",
+      "video": "u-Rprj5gwQQ",
+      "id": "GEAR-000275"
+    },
+    {
+      "name": "Elgato Wave Mic Arm Pro",
+      "brand": "Elgato",
+      "video": "l7Ksnznmh8o",
+      "id": "GEAR-000274"
+    },
+    {
+      "name": "Elgato Stream Deck Neo",
+      "brand": "Elgato",
+      "video": "",
+      "id": "GEAR-000273"
+    },
+    {
+      "name": "AVerMedia Core Go",
+      "brand": "AVerMedia",
+      "video": "k2yshNkvULs",
+      "id": "GEAR-000272"
+    },
+    {
+      "name": "FIFINE A22 Speakers",
+      "brand": "FIFINE",
+      "video": "XsuQE7v-KZc",
+      "id": "GEAR-000271"
+    },
+    {
+      "name": "CHERRY XTRFY Ngale Boom Arm",
+      "brand": "CHERRY XTRFY",
+      "video": "dv5V-3uDjTE",
+      "id": "GEAR-000270"
+    },
+    {
+      "name": "Elgato Wave Neo",
+      "brand": "Elgato",
+      "video": "fEw3YG_RbxI",
+      "id": "GEAR-000269"
+    },
+    {
+      "name": "CHERRY XTRFY Ngale R",
+      "brand": "CHERRY XTRFY",
+      "video": "dv5V-3uDjTE",
+      "id": "GEAR-000268"
+    },
+    {
+      "name": "FIFINE M9 Wireless",
+      "brand": "FIFINE",
+      "video": "2j5wrSI0pp8",
+      "id": "GEAR-000267"
+    },
+    {
+      "name": "Streamlabs Desktop",
+      "brand": "Streamlabs",
+      "video": "tEuxq9RABQ8",
+      "id": "GEAR-000266"
+    },
+    {
+      "name": "Elgato Facecam Pro",
+      "brand": "Elgato",
+      "video": "ooNmNKf1rMc",
+      "id": "GEAR-000265"
+    },
+    {
+      "name": "AVerMedia X'TRA GO GC515",
+      "brand": "AVerMedia",
+      "video": "QgeaA-EiEYQ",
+      "id": "GEAR-000264"
+    },
+    {
+      "name": "Social Stream",
+      "brand": "Social Stream",
+      "video": "qQpasWjm7jg",
+      "id": "GEAR-000263"
+    },
+    {
+      "name": "Elgato Facecam Mark II",
+      "brand": "Elgato",
+      "video": "ooNmNKf1rMc",
+      "id": "GEAR-000262"
+    },
+    {
+      "name": "Maono PD100X",
+      "brand": "Maono",
+      "video": "Q5d0afnkNfI",
+      "id": "GEAR-000261"
+    },
+    {
+      "name": "Elgato Game Capture Neo",
+      "brand": "Elgato",
+      "video": "nXJHs0cxMHs",
+      "id": "GEAR-000260"
+    },
+    {
+      "name": "CHERRY XTRFY Ngale X",
+      "brand": "CHERRY XTRFY",
+      "video": "JC3MQdsbUjo",
+      "id": "GEAR-000259"
+    },
+    {
+      "name": "Elgato Key Light Neo",
+      "brand": "Elgato",
+      "video": "nXJHs0cxMHs",
+      "id": "GEAR-000258"
+    },
+    {
+      "name": "FIFINE AmpliGame AM6",
+      "brand": "FIFINE",
+      "video": "XsOtlGpqDNw",
+      "id": "GEAR-000257"
+    },
+    {
+      "name": "HyperX QuadCast S",
+      "brand": "HyperX",
+      "video": "onGmKwTGyVA",
+      "id": "GEAR-000256"
+    },
+    {
+      "name": "AVerMedia Live Gamer Ultra 2.1 GC553G2",
+      "brand": "AVerMedia",
+      "video": "jA3yJW_V7O0",
+      "id": "GEAR-000255"
+    },
+    {
+      "name": "[Overlays.Uno](http://Overlays.Uno)",
+      "brand": "[Overlays.Uno](http://Overlays.Uno)",
+      "video": "QbdiaM2Liak",
+      "id": "GEAR-000254"
+    },
+    {
+      "name": "FIFINE AmpliTank SC1",
+      "brand": "FIFINE",
+      "video": "XsFCaWWJ4zM",
+      "id": "GEAR-000253"
+    },
+    {
+      "name": "AVerMedia Live Gamer 4K 2.1 GC575",
+      "brand": "AVerMedia",
+      "video": "CmDEC43f35s",
+      "id": "GEAR-000252"
+    },
+    {
+      "name": "AVerMedia Live Streamer Ultra HD GC571",
+      "brand": "AVerMedia",
+      "video": "3RPopjeAM-g",
+      "id": "GEAR-000251"
+    },
+    {
+      "name": "FIFINE AmpliTank Tank 3",
+      "brand": "FIFINE",
+      "video": "q8xISoQ2H7o",
+      "id": "GEAR-000250"
+    },
+    {
+      "name": "OBSBOT Tail Air",
+      "brand": "OBSBOT",
+      "video": "zROjamXfnG4",
+      "id": "GEAR-000249"
+    },
+    {
+      "name": "PRISM Live Studio",
+      "brand": "PRISM",
+      "video": "3Feq1__LuqI",
+      "id": "GEAR-000248"
+    },
+    {
+      "name": "AVerMedia PW515",
+      "brand": "AVerMedia",
+      "video": "tmS0lfbkKYw",
+      "id": "GEAR-000247"
+    },
+    {
+      "name": "RØDE NT1 Signature Series",
+      "brand": "RØDE",
+      "video": "vSpeG0TWAZU",
+      "id": "GEAR-000246"
+    },
+    {
+      "name": "Camo Studio for iPad",
+      "brand": "Camo",
+      "video": "7ykXlCsmBIk",
+      "id": "GEAR-000245"
+    },
+    {
+      "name": "FIFINE H9",
+      "brand": "FIFINE",
+      "video": "kzSuKJ5SHOk",
+      "id": "GEAR-000244"
+    },
+    {
+      "name": "FIFINE H6",
+      "brand": "FIFINE",
+      "video": "kzSuKJ5SHOk",
+      "id": "GEAR-000243"
+    },
+    {
+      "name": "FIFINE H3",
+      "brand": "FIFINE",
+      "video": "kzSuKJ5SHOk",
+      "id": "GEAR-000242"
+    },
+    {
+      "name": "OBSBOT Tiny 2",
+      "brand": "OBSBOT",
+      "video": "yc9AO0u5tm8",
+      "id": "GEAR-000241"
+    },
+    {
+      "name": "FIFINE K669C",
+      "brand": "FIFINE",
+      "video": "n2kQ_TJ_9dE",
+      "id": "GEAR-000240"
+    },
+    {
+      "name": "AVerMedia Live Streamer Nexus AX310",
+      "brand": "AVerMedia",
+      "video": "fe4zEdoEhT4",
+      "id": "GEAR-000239"
+    },
+    {
+      "name": "Valve Steam Deck",
+      "brand": "Valve",
+      "video": "O44oJl8uh8Y",
+      "id": "GEAR-000238"
+    },
+    {
+      "name": "VoiceMeeter Banana / Potato",
+      "brand": "VB-Audio",
+      "video": "u0g2hZJmmR8",
+      "id": "GEAR-000237"
+    },
+    {
+      "name": "KAMRUI N5105 Mini PC",
+      "brand": "KAMRUI",
+      "video": "m5Dzu5aFbG0",
+      "id": "GEAR-000236"
+    },
+    {
+      "name": "Donner PC-02",
+      "brand": "Donner",
+      "video": "7-c2Ozeb26w",
+      "id": "GEAR-000235"
+    },
+    {
+      "name": "RØDE PodMic USB",
+      "brand": "RØDE",
+      "video": "jyGVjTQVQNw",
+      "id": "GEAR-000234"
+    },
+    {
+      "name": "Camo Studio 2",
+      "brand": "Camo",
+      "video": "D-Tl8Er4gFs",
+      "id": "GEAR-000233"
+    },
+    {
+      "name": "Comica STA-U2A",
+      "brand": "Comica",
+      "video": "2f4IoTY3OVs",
+      "id": "GEAR-000232"
+    },
+    {
+      "name": "JOBY Wavo POD",
+      "brand": "JOBY",
+      "video": "_1ytj4jGFmA",
+      "id": "GEAR-000231"
+    },
+    {
+      "name": "Elgato Cam Link Pro",
+      "brand": "Elgato",
+      "video": "nqQRAeaxiwM",
+      "id": "GEAR-000230"
+    },
+    {
+      "name": "Maono PD400X",
+      "brand": "Maono",
+      "video": "H6mHvS3MfGM",
+      "id": "GEAR-000229"
+    },
+    {
+      "name": "ONN 1440p Webcam",
+      "brand": "ONN",
+      "video": "AlliM9CDneI",
+      "id": "GEAR-000228"
+    },
+    {
+      "name": "NVIDIA Quadro P400",
+      "brand": "NVIDIA",
+      "video": "RjlYNlsKkZQ",
+      "id": "GEAR-000227"
+    },
+    {
+      "name": "TONOR ORCA 001",
+      "brand": "TONOR",
+      "video": "6pEiQK3K9Ks",
+      "id": "GEAR-000226"
+    },
+    {
+      "name": "Vivitar Creator Series USB Microphone",
+      "brand": "Vivitar",
+      "video": "1x_yD1RM-rs",
+      "id": "GEAR-000225"
+    },
+    {
+      "name": "Nuroum 2K Auto-Framing Webcam",
+      "brand": "Nuroum",
+      "video": "47lfd5fb5So",
+      "id": "GEAR-000224"
+    },
+    {
+      "name": "FDUCE SL40",
+      "brand": "FDUCE",
+      "video": "tTyHgSYn6Qk",
+      "id": "GEAR-000223"
+    },
+    {
+      "name": "Elgato HD60 Pro",
+      "brand": "Elgato",
+      "video": "P4nnQPEoJ7I",
+      "id": "GEAR-000222"
+    },
+    {
+      "name": "FIFINE AmpliRocket",
+      "brand": "FIFINE",
+      "video": "04KOm4tL4e0",
+      "id": "GEAR-000221"
+    },
+    {
+      "name": "Razer Anzu Smart Glasses",
+      "brand": "Razer",
+      "video": "U6rJ-Y5k2Yw",
+      "id": "GEAR-000220"
+    },
+    {
+      "name": "Elgato HD60 S",
+      "brand": "Elgato",
+      "video": "P4nnQPEoJ7I",
+      "id": "GEAR-000219"
+    },
+    {
+      "name": "FIFINE K683A",
+      "brand": "FIFINE",
+      "video": "swf6AA_CEBg",
+      "id": "GEAR-000218"
+    },
+    {
+      "name": "FIFINE AmpliGame A6T",
+      "brand": "FIFINE",
+      "video": "KLudZwSd2N0",
+      "id": "GEAR-000216"
+    },
+    {
+      "name": "Elgato 4K60 Pro",
+      "brand": "Elgato",
+      "video": "P4nnQPEoJ7I",
+      "id": "GEAR-000215"
+    },
+    {
+      "name": "Vivitar Creator Series HDMI-USB Capture Card",
+      "brand": "Vivitar",
+      "video": "P4nnQPEoJ7I",
+      "id": "GEAR-000214"
+    },
+    {
+      "name": "Generic HDMI-to-USB Capture Dongle",
+      "brand": "Generic",
+      "video": "6F91N7SPJgo",
+      "id": "GEAR-000213"
+    },
+    {
+      "name": "Elgato Cam Link 4K",
+      "brand": "Elgato",
+      "video": "6F91N7SPJgo",
+      "id": "GEAR-000212"
+    },
+    {
+      "name": "Elgato EpocCam",
+      "brand": "Elgato",
+      "video": "lwemHKzEr3g",
+      "id": "GEAR-000211"
+    },
+    {
+      "name": "Lightstream Studio",
+      "brand": "Lightstream",
+      "video": "1idcMxC3wOI",
+      "id": "GEAR-000210"
+    },
+    {
+      "name": "Xsolla Partner Network",
+      "brand": "Xsolla",
+      "video": "wvLLC1h24ac",
+      "id": "GEAR-000209"
+    },
+    {
+      "name": "Nightbot",
+      "brand": "Nightbot",
+      "video": "wvLLC1h24ac",
+      "id": "GEAR-000208"
+    },
+    {
+      "name": "LumiaStream",
+      "brand": "LumiaStream",
+      "video": "wvLLC1h24ac",
+      "id": "GEAR-000207"
+    },
+    {
+      "name": "Meld Studio",
+      "brand": "Meld Studio",
+      "video": "wvLLC1h24ac",
+      "id": "GEAR-000206"
+    },
+    {
+      "name": "Aitum Stream Suite",
+      "brand": "Aitum",
+      "video": "wvLLC1h24ac",
+      "id": "GEAR-000205"
+    },
+    {
+      "name": "Logitech C920",
+      "brand": "Logitech",
+      "video": "6YxWwK8vhek",
+      "id": "GEAR-000204"
+    },
+    {
+      "name": "Sony ZV1F",
+      "brand": "Sony",
+      "video": "AlliM9CDneI",
+      "id": "GEAR-000203"
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3080 Ti",
+      "brand": "NVIDIA",
+      "video": "jj-oZDVEGqs",
+      "id": "GEAR-000202"
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2060",
+      "brand": "NVIDIA",
+      "video": "Yj7hoOSqjKM",
+      "id": "GEAR-000201"
+    },
+    {
+      "name": "NVIDIA Quadro T400",
+      "brand": "NVIDIA",
+      "video": "RjlYNlsKkZQ",
+      "id": "GEAR-000200"
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1660 Ti",
+      "brand": "NVIDIA",
+      "video": "Yj7hoOSqjKM",
+      "id": "GEAR-000199"
+    },
+    {
+      "name": "GTX 1070",
+      "brand": "NVIDIA",
+      "video": "RjlYNlsKkZQ",
+      "id": "GEAR-000198"
+    },
+    {
+      "name": "RTX 3080 Ti",
+      "brand": "NVIDIA",
+      "video": "RjlYNlsKkZQ",
+      "id": "GEAR-000197"
+    },
+    {
+      "name": "NVIDIA GeForce RTX 1070",
+      "brand": "NVIDIA",
+      "video": "Yj7hoOSqjKM",
+      "id": "GEAR-000196"
+    },
+    {
+      "name": "Blue Sona",
+      "brand": "Logitech",
+      "video": "GFPdG8Oy8_k",
+      "id": "GEAR-000195"
+    },
+    {
+      "name": "Rode PodMic",
+      "brand": "Rode",
+      "video": "AQmAqViHO24",
+      "id": "GEAR-000194"
+    },
+    {
+      "name": "Sony ZV-E10",
+      "brand": "Sony",
+      "video": "40VpHlhxLiI",
+      "id": "GEAR-000193"
+    },
+    {
+      "name": "Jeecoo G80",
+      "brand": "Jeecoo",
+      "video": "txUAGnjqzdo",
+      "id": "GEAR-000192"
+    },
+    {
+      "name": "Alabs Iron192",
+      "brand": "Alabs",
+      "video": "1x_yD1RM-rs",
+      "id": "GEAR-000191"
+    },
+    {
+      "name": "NZXT H1",
+      "brand": "NZXT",
+      "video": "Vr-fJUeRKzc",
+      "id": "GEAR-000190"
+    },
+    {
+      "name": "Maono PM461",
+      "brand": "Maono",
+      "video": "oWK1fmW64mQ",
+      "id": "GEAR-000189"
+    },
+    {
+      "name": "Ryzen 5 3600",
+      "brand": "AMD",
+      "video": "Vr-fJUeRKzc",
+      "id": "GEAR-000188"
+    },
+    {
+      "name": "NVIDIA RTX 3060 Ti",
+      "brand": "NVIDIA",
+      "video": "Vr-fJUeRKzc",
+      "id": "GEAR-000187"
+    },
+    {
+      "name": "Gigabyte Aorus Pro AX B550",
+      "brand": "Gigabyte",
+      "video": "Vr-fJUeRKzc",
+      "id": "GEAR-000186"
+    },
+    {
+      "name": "AVerMedia Live Gamer DUO (GC570D)",
+      "brand": "AVerMedia",
+      "video": "P4nnQPEoJ7I",
+      "id": "GEAR-000183"
+    },
+    {
+      "name": "Elgato HD60 X",
+      "brand": "Elgato",
+      "video": "P4nnQPEoJ7I",
+      "id": "GEAR-000182"
+    },
+    {
+      "name": "Turtle Beach R50",
+      "brand": "Turtle Beach",
+      "video": "swf6AA_CEBg",
+      "id": "GEAR-000181"
+    },
+    {
+      "name": "Owned PRO",
+      "brand": "OMPRO",
+      "video": "KLudZwSd2N0",
+      "id": "GEAR-000180"
+    },
+    {
+      "name": "Win Capture Audio",
+      "brand": "Unknown",
+      "video": "qYGstSI1SEw",
+      "id": "GEAR-000179"
+    },
+    {
+      "name": "1080p Mini Panel",
+      "brand": "Generic/Unbranded",
+      "video": "MciwMme6vko",
+      "id": "GEAR-000178"
+    },
+    {
+      "name": "720p Mini Panel",
+      "brand": "Generic/Unbranded",
+      "video": "MciwMme6vko",
+      "id": "GEAR-000177"
+    },
+    {
+      "name": "Owned.TV",
+      "brand": "Owned.TV",
+      "video": "KXs-En6elM0",
+      "id": "GEAR-000176"
+    },
+    {
+      "name": "Epidemic Sound",
+      "brand": "Epidemic Sound",
+      "video": "8WWM1j2Piug",
+      "id": "GEAR-000175"
+    },
+    {
+      "name": "Rode Microphones",
+      "brand": "Rode",
+      "video": "3CUpE8SZESc",
+      "id": "GEAR-000173"
+    },
+    {
+      "name": "Intel N4125 Mini PC",
+      "brand": "Intel",
+      "video": "neFoM_iqSpQ",
+      "id": "GEAR-000172"
+    },
+    {
+      "name": "NVIDIA Broadcast",
+      "brand": "NVIDIA",
+      "video": "RyuCcx0JnXc",
+      "id": "GEAR-000171"
+    },
+    {
+      "name": "MakeEmoji",
+      "brand": "MakeEmoji",
+      "video": "8hBGm0oO0Vo",
+      "id": "GEAR-000170"
+    },
+    {
+      "name": "Dollar Store Tablecloth",
+      "brand": "Generic",
+      "video": "RyuCcx0JnXc",
+      "id": "GEAR-000169"
+    },
+    {
+      "name": "Western Digital NVMe Drive",
+      "brand": "Western Digital",
+      "video": "Vr-fJUeRKzc",
+      "id": "GEAR-000168"
+    },
+    {
+      "name": "OWN3D Pro",
+      "brand": "OWN3D.tv",
+      "video": "xIKKR_2-ED0",
+      "id": "GEAR-000167"
+    },
+    {
+      "name": "Cheap HDMI Video Capture Stick",
+      "brand": "Generic",
+      "video": "2upZ9pdv3RI",
+      "id": "GEAR-000166"
+    },
+    {
+      "name": "OBS Studio",
+      "brand": "OBS Project",
+      "video": "xIKKR_2-ED0",
+      "id": "GEAR-000165"
+    },
+    {
+      "name": "Twitch Studio",
+      "brand": "Twitch",
+      "video": "zgOeMmRJbqA",
+      "id": "GEAR-000164"
+    },
+    {
+      "name": "DaVinci Resolve",
+      "brand": "Blackmagic Design",
+      "video": "cbWO_SnzGV0",
+      "id": "GEAR-000163"
+    },
+    {
+      "name": "Elgato Wave XLR",
+      "brand": "Elgato",
+      "video": "E6PdVs_T1x0",
+      "id": "GEAR-000162"
+    },
+    {
+      "name": "CloudBot",
+      "brand": "StreamElements",
+      "video": "biT7Fff_8Mo",
+      "id": "GEAR-000161"
+    },
+    {
+      "name": "StreamElements",
+      "brand": "StreamElements",
+      "video": "biT7Fff_8Mo",
+      "id": "GEAR-000160"
+    },
+    {
+      "name": "Ulnazi Tripod",
+      "brand": "Ulnazi",
+      "video": "nQ7es71xk_4",
+      "id": "GEAR-000159"
+    },
+    {
+      "name": "Camo App (Pro)",
+      "brand": "Reincubate",
+      "video": "nQ7es71xk_4",
+      "id": "GEAR-000158"
+    },
+    {
+      "name": "InnoGear Mic Arm",
+      "brand": "InnoGear",
+      "video": "E6PdVs_T1x0",
+      "id": "GEAR-000157"
+    },
+    {
+      "name": "Streamlabs OBS",
+      "brand": "Streamlabs",
+      "video": "biT7Fff_8Mo",
+      "id": "GEAR-000156"
+    },
+    {
+      "name": "Dell Inspiron 3668 (MT 3020 variant)",
+      "brand": "Dell",
+      "video": "Proqcd10Bu0",
+      "id": "GEAR-000154"
+    },
+    {
+      "name": "AMD Radeon RX 560",
+      "brand": "AMD",
+      "video": "Proqcd10Bu0",
+      "id": "GEAR-000153"
+    },
+    {
+      "name": "Nanshiba Webcam",
+      "brand": "Nanshiba",
+      "video": "Proqcd10Bu0",
+      "id": "GEAR-000152"
+    },
+    {
+      "name": "Mini PC (J4125)",
+      "brand": "Generic",
+      "video": "N57XDiKS4JQ",
+      "id": "GEAR-000150"
+    },
+    {
+      "name": "10\" Ring Light",
+      "brand": "Generic",
+      "video": "N57XDiKS4JQ",
+      "id": "GEAR-000149"
+    },
+    {
+      "name": "HyperX Cloud II Headset",
+      "brand": "HyperX",
+      "video": "N57XDiKS4JQ",
+      "id": "GEAR-000148"
+    },
+    {
+      "name": "Basicolor HSV3218",
+      "brand": "Basicolor",
+      "video": "gvnse-2nWg4",
+      "id": "GEAR-000147"
+    },
+    {
+      "name": "Lenovo IdeaPad Gaming Laptop",
+      "brand": "Lenovo",
+      "video": "N57XDiKS4JQ",
+      "id": "GEAR-000146"
+    },
+    {
+      "name": "CyberPowerPC Tower PC",
+      "brand": "CyberPowerPC",
+      "video": "N57XDiKS4JQ",
+      "id": "GEAR-000145"
+    },
+    {
+      "name": "Multiple RTMP Outputs Plugin",
+      "brand": "OBS Project Community",
+      "video": "PX5r9Aemft4",
+      "id": "GEAR-000144"
+    },
+    {
+      "name": "TrueNAS",
+      "brand": "TrueNAS",
+      "video": "Wxejw2V-eNg",
+      "id": "GEAR-000143"
+    },
+    {
+      "name": "VMKLY Capture Card",
+      "brand": "VMKLY",
+      "video": "naLUMsbRJrg",
+      "id": "GEAR-000142"
+    },
+    {
+      "name": "Basicolor HSV3218 (Non-HDR variant)",
+      "brand": "Basicolor",
+      "video": "gvnse-2nWg4",
+      "id": "GEAR-000141"
+    },
+    {
+      "name": "Kamrui Mini PC (AK1/N5105)",
+      "brand": "Kamrui",
+      "video": "NbNrFORJ5ss",
+      "id": "GEAR-000140"
+    },
+    {
+      "name": "Smartphone Camera App",
+      "brand": "Manufacturer Native",
+      "video": "njMjRyT1Nrs",
+      "id": "GEAR-000137"
+    },
+    {
+      "name": "Wave Mic Arm Mk. II",
+      "brand": "Elgato",
+      "video": "3ynS8omtroE",
+      "id": "GEAR-000136"
+    },
+    {
+      "name": "Voice Focus",
+      "brand": "Elgato",
+      "video": "3ynS8omtroE",
+      "id": "GEAR-000135"
+    },
+    {
+      "name": "Stream Deck Mobile",
+      "brand": "Elgato",
+      "video": "8ZNPP_4XNpY",
+      "id": "GEAR-000134"
+    },
+    {
+      "name": "Maono PD200X",
+      "brand": "Maono",
+      "video": "8ZNPP_4XNpY",
+      "id": "GEAR-000133"
+    },
+    {
+      "name": "Razer Dock Chroma Stand",
+      "brand": "Razer",
+      "video": "Dds0kVIDxuU",
+      "id": "GEAR-000132"
+    },
+    {
+      "name": "eMeet C270",
+      "brand": "eMeet",
+      "video": "Dds0kVIDxuU",
+      "id": "GEAR-000131"
+    },
+    {
+      "name": "Kdenlive",
+      "brand": "",
+      "video": "Dds0kVIDxuU",
+      "id": "GEAR-000130"
+    },
+    {
+      "name": "Shotgun Microphones",
+      "brand": "Generic",
+      "video": "OVEqjkUJO-A",
+      "id": "GEAR-000129"
+    },
+    {
+      "name": "HyperX QuadCast",
+      "brand": "HyperX",
+      "video": "OVEqjkUJO-A",
+      "id": "GEAR-000128"
+    },
+    {
+      "name": "Wicked Cushions",
+      "brand": "Wicked Cushions",
+      "video": "OY8iyARl1sU",
+      "id": "GEAR-000127"
+    },
+    {
+      "name": "RIG R5 Max HD",
+      "brand": "RIG",
+      "video": "PLlrzzD5PP4",
+      "id": "GEAR-000126"
+    },
+    {
+      "name": "Stream Deck Plus XL",
+      "brand": "Elgato",
+      "video": "5osHIhkluV8",
+      "id": "GEAR-000125"
+    },
+    {
+      "name": "Elgato CamStream 4K",
+      "brand": "Elgato",
+      "video": "kJaaS21NXyQ",
+      "id": "GEAR-000124"
+    },
+    {
+      "name": "OBS Noise Suppression",
+      "brand": "OBS Project",
+      "video": "ig0U8DgsdSw",
+      "id": "GEAR-000123"
+    },
+    {
+      "name": "Elgato Wave:3",
+      "brand": "Elgato",
+      "video": "OfxI97o2MdQ",
+      "id": "GEAR-000122"
+    },
+    {
+      "name": "Elgato Stream Deck",
+      "brand": "Elgato",
+      "video": "eXAe071ZzsE",
+      "id": "GEAR-000120"
+    },
+    {
+      "name": "PS5 Webcam",
+      "brand": "Sony",
+      "video": "2-6sTv8--xI",
+      "id": "GEAR-000119"
+    },
+    {
+      "name": "FIFINE BM88 Pro Low Profile Boom Arm",
+      "brand": "Fifine",
+      "video": "0yIB6uvC21w",
+      "id": "GEAR-000118"
+    },
+    {
+      "name": "Elgato Low Profile Mic Arm",
+      "brand": "Elgato",
+      "video": "0yIB6uvC21w",
+      "id": "GEAR-000117"
+    },
+    {
+      "name": "Elgato 4K60X",
+      "brand": "Elgato",
+      "video": "zHdrAYo0y8s",
+      "id": "GEAR-000116"
+    },
+    {
+      "name": "Blue Yeti",
+      "brand": "Blue",
+      "video": "bcTyNUGHc-c",
+      "id": "GEAR-000115"
+    },
+    {
+      "name": "Fifine Capture Card (1080p)",
+      "brand": "Fifine",
+      "video": "zHdrAYo0y8s",
+      "id": "GEAR-000114"
+    },
+    {
+      "name": "Lightstream",
+      "brand": "Lightstream",
+      "video": "1idcMxC3wOI",
+      "id": "GEAR-000113"
+    },
+    {
+      "name": "Samsung Q2U",
+      "brand": "Samsung",
+      "video": "jeq98BEmoI8",
+      "id": "GEAR-000112"
+    },
+    {
+      "name": "Elgato Key Lights",
+      "brand": "Elgato",
+      "video": "d97cvnvpbHQ",
+      "id": "GEAR-000111"
+    },
+    {
+      "name": "RIG R5 Pro HS",
+      "brand": "RIG",
+      "video": "WMJY-0q6MU8",
+      "id": "GEAR-000110"
+    },
+    {
+      "name": "Unnamed Budget Earbuds",
+      "brand": "Unknown",
+      "video": "247XoqMVwBQ",
+      "id": "GEAR-000109"
+    },
+    {
+      "name": "Elgato Wave Arm Pro LP",
+      "brand": "Elgato",
+      "video": "JiBATGqBrRg",
+      "id": "GEAR-000108"
+    },
+    {
+      "name": "FIFINE AM6T",
+      "brand": "FIFINE",
+      "video": "fEw3YG_RbxI",
+      "id": "GEAR-000107"
+    },
+    {
+      "name": "Rode DS2 Mic Stand",
+      "brand": "Rode",
+      "video": "W-ZINGQRXcs",
+      "id": "GEAR-000106"
+    },
+    {
+      "name": "Elgato 4k Pro",
+      "brand": "Elgato",
+      "video": "fEw3YG_RbxI",
+      "id": "GEAR-000105"
+    },
+    {
+      "name": "MSI 321UPX Monitor",
+      "brand": "MSI",
+      "video": "yby1EPkWRTU",
+      "id": "GEAR-000104"
+    },
+    {
+      "name": "RØDE Streamer X",
+      "brand": "RØDE",
+      "video": "yby1EPkWRTU",
+      "id": "GEAR-000103"
+    },
+    {
+      "name": "Sony ZV-E10 II",
+      "brand": "Sony",
+      "video": "fEw3YG_RbxI",
+      "id": "GEAR-000102"
+    },
+    {
+      "name": "AVerMedia Live Streamer AX310",
+      "brand": "AVerMedia",
+      "video": "fEw3YG_RbxI",
+      "id": "GEAR-000101"
+    },
+    {
+      "name": "Fifine Profile 3",
+      "brand": "Fifine",
+      "video": "y-I1R6ZdZoE",
+      "id": "GEAR-000100"
+    },
+    {
+      "name": "Soundcore Space One",
+      "brand": "Anker/Soundcore",
+      "video": "u-Rprj5gwQQ",
+      "id": "GEAR-000099"
+    },
+    {
+      "name": "Rode Wireless Go II",
+      "brand": "Rode",
+      "video": "Qz7oJuPYi00",
+      "id": "GEAR-000098"
+    },
+    {
+      "name": "DJI Mic 2",
+      "brand": "DJI",
+      "video": "Qz7oJuPYi00",
+      "id": "GEAR-000097"
+    },
+    {
+      "name": "FIFINE D6 AmpliGame Stream Controller",
+      "brand": "FIFINE",
+      "video": "gpHFcesuG9I",
+      "id": "GEAR-000096"
+    },
+    {
+      "name": "HyperX Caster Arm Bundle",
+      "brand": "HyperX",
+      "video": "ndV0m4UmZ94",
+      "id": "GEAR-000095"
+    },
+    {
+      "name": "HyperX Cloud3 Wireless",
+      "brand": "HyperX",
+      "video": "cPTdlVj3m4s",
+      "id": "GEAR-000094"
+    },
+    {
+      "name": "Elgato XLR Dock",
+      "brand": "Elgato",
+      "video": "cNo2V2_Lll8",
+      "id": "GEAR-000093"
+    },
+    {
+      "name": "SteelSeries Arctis Wireless Pro",
+      "brand": "SteelSeries",
+      "video": "8uzlRezJao8",
+      "id": "GEAR-000092"
+    },
+    {
+      "name": "Soundcore VR P10",
+      "brand": "Anker",
+      "video": "8uzlRezJao8",
+      "id": "GEAR-000091"
+    },
+    {
+      "name": "FIFINE M9 Wireless Lavalier",
+      "brand": "FIFINE",
+      "video": "2j5wrSI0pp8",
+      "id": "GEAR-000090"
+    },
+    {
+      "name": "AVerMedia Boom Arm",
+      "brand": "AVerMedia",
+      "video": "rWSyzuCRiTM",
+      "id": "GEAR-000089"
+    },
+    {
+      "name": "AVerMedia USB-C Cardio Microphone",
+      "brand": "AVerMedia",
+      "video": "rWSyzuCRiTM",
+      "id": "GEAR-000088"
+    },
+    {
+      "name": "AVerMedia Elite Pro Power Brick Capture Card",
+      "brand": "AVerMedia",
+      "video": "rWSyzuCRiTM",
+      "id": "GEAR-000087"
+    },
+    {
+      "name": "AVerMedia PW313D Dual Webcam",
+      "brand": "AVerMedia",
+      "video": "rWSyzuCRiTM",
+      "id": "GEAR-000086"
+    },
+    {
+      "name": "X'TRA GO GC515",
+      "brand": "AverMedia",
+      "video": "QgeaA-EiEYQ",
+      "id": "GEAR-000085"
+    },
+    {
+      "name": "Elgato Wave Software",
+      "brand": "Elgato",
+      "video": "HTUkVVaGPyA",
+      "id": "GEAR-000084"
+    },
+    {
+      "name": "RivaTuner Statistics Server",
+      "brand": "NVIDIA (via MSI Afterburner)",
+      "video": "e8nVdPVXOU0",
+      "id": "GEAR-000083"
+    },
+    {
+      "name": "MSI Afterburner",
+      "brand": "MSI",
+      "video": "e8nVdPVXOU0",
+      "id": "GEAR-000082"
+    },
+    {
+      "name": "Knock Off Chat Adapter",
+      "brand": "Generic",
+      "video": "f8HqsZ8jC4E",
+      "id": "GEAR-000080"
+    },
+    {
+      "name": "Turtle Beach Chat Adapter",
+      "brand": "Turtle Beach",
+      "video": "f8HqsZ8jC4E",
+      "id": "GEAR-000079"
+    },
+    {
+      "name": "Sony A6700",
+      "brand": "Sony",
+      "video": "WQrBt1-JWwA",
+      "id": "GEAR-000078"
+    },
+    {
+      "name": "Vivitar HDMI to USB Video Converter (Walmart Capture Card)",
+      "brand": "Vivitar",
+      "video": "_MHHfTh-ebs",
+      "id": "GEAR-000077"
+    },
+    {
+      "name": "Sony FX30",
+      "brand": "Sony",
+      "video": "ooNmNKf1rMc",
+      "id": "GEAR-000076"
+    },
+    {
+      "name": "Cherry XTRFY Ngale X (Engel X)",
+      "brand": "Cherry XTRFY",
+      "video": "JC3MQdsbUjo",
+      "id": "GEAR-000075"
+    },
+    {
+      "name": "Reaper VST Plugins",
+      "brand": "Cockos",
+      "video": "XNSvbjxLDpg",
+      "id": "GEAR-000074"
+    },
+    {
+      "name": "Riverside.fm",
+      "brand": "Riverside.fm",
+      "video": "ZyY-UOeffSc",
+      "id": "GEAR-000073"
+    },
+    {
+      "name": "Streamlabs Ultra",
+      "brand": "Streamlabs",
+      "video": "_JE_-fxHHQs",
+      "id": "GEAR-000072"
+    },
+    {
+      "name": "Streamlabs Free",
+      "brand": "Streamlabs",
+      "video": "_JE_-fxHHQs",
+      "id": "GEAR-000071"
+    },
+    {
+      "name": "FIFINE BM88 LP Arm",
+      "brand": "FIFINE",
+      "video": "k18DYmbQy38",
+      "id": "GEAR-000070"
+    },
+    {
+      "name": "Maono BA92 LP Mic Arm",
+      "brand": "Maono",
+      "video": "k18DYmbQy38",
+      "id": "GEAR-000069"
+    },
+    {
+      "name": "Bilione Desktop Stand",
+      "brand": "Bilione",
+      "video": "k18DYmbQy38",
+      "id": "GEAR-000068"
+    },
+    {
+      "name": "Innogear LP Arm",
+      "brand": "Innogear",
+      "video": "k18DYmbQy38",
+      "id": "GEAR-000067"
+    },
+    {
+      "name": "NoGear LP Arm",
+      "brand": "NoGear",
+      "video": "k18DYmbQy38",
+      "id": "GEAR-000066"
+    },
+    {
+      "name": "FIFINE Tank 3",
+      "brand": "FIFINE",
+      "video": "TbdmRLZEoqA",
+      "id": "GEAR-000065"
+    },
+    {
+      "name": "Shure MV7",
+      "brand": "Shure",
+      "video": "TbdmRLZEoqA",
+      "id": "GEAR-000064"
+    },
+    {
+      "name": "Aitum Vertical Plugin",
+      "brand": "Aitum",
+      "video": "7y4ZTehQr1A",
+      "id": "GEAR-000063"
+    },
+    {
+      "name": "Live Streamer Ultra HD GC571",
+      "brand": "AVerMedia",
+      "video": "3RPopjeAM-g",
+      "id": "GEAR-000062"
+    },
+    {
+      "name": "Live Streamer Ultra HD",
+      "brand": "AVerMedia",
+      "video": "CmDEC43f35s",
+      "id": "GEAR-000061"
+    },
+    {
+      "name": "Fifine A SC3",
+      "brand": "Fifine",
+      "video": "HwK6fBLVWH0",
+      "id": "GEAR-000060"
+    },
+    {
+      "name": "Generic USB Voice Changer (Headset Port)",
+      "brand": "Generic",
+      "video": "hrPk3hC1EIU",
+      "id": "GEAR-000059"
+    },
+    {
+      "name": "Elgato Wave Mic Arm Low Profile",
+      "brand": "Elgato",
+      "video": "4jtIVBb7870",
+      "id": "GEAR-000057"
+    },
+    {
+      "name": "AVerMedia Cam Engine Software",
+      "brand": "AVerMedia",
+      "video": "tmS0lfbkKYw",
+      "id": "GEAR-000056"
+    },
+    {
+      "name": "Mix It Up",
+      "brand": "Mix It Up",
+      "video": "LhyMSK7znis",
+      "id": "GEAR-000055"
+    },
+    {
+      "name": "Restream",
+      "brand": "Restream",
+      "video": "LhyMSK7znis",
+      "id": "GEAR-000054"
+    },
+    {
+      "name": "Botrix",
+      "brand": "Botrix",
+      "video": "LhyMSK7znis",
+      "id": "GEAR-000053"
+    },
+    {
+      "name": "Fifine Ampligame H6",
+      "brand": "Fifine",
+      "video": "kzSuKJ5SHOk",
+      "id": "GEAR-000052"
+    },
+    {
+      "name": "Fifine Ampligame H9",
+      "brand": "Fifine",
+      "video": "kzSuKJ5SHOk",
+      "id": "GEAR-000051"
+    },
+    {
+      "name": "Fifine Ampligame H3",
+      "brand": "Fifine",
+      "video": "kzSuKJ5SHOk",
+      "id": "GEAR-000050"
+    },
+    {
+      "name": "FIFINE K690",
+      "brand": "FIFINE",
+      "video": "n2kQ_TJ_9dE",
+      "id": "GEAR-000049"
+    },
+    {
+      "name": "VoiceMeeter Banana",
+      "brand": "VBAN",
+      "video": "u0g2hZJmmR8",
+      "id": "GEAR-000048"
+    },
+    {
+      "name": "VoiceMeeter Potato",
+      "brand": "VBAN",
+      "video": "u0g2hZJmmR8",
+      "id": "GEAR-000047"
+    },
+    {
+      "name": "Steam Deck",
+      "brand": "Valve",
+      "video": "O44oJl8uh8Y",
+      "id": "GEAR-000046"
+    },
+    {
+      "name": "Comica Mic",
+      "brand": "Comica",
+      "video": "O44oJl8uh8Y",
+      "id": "GEAR-000045"
+    },
+    {
+      "name": "Nuroum V21 Webcam",
+      "brand": "Nuroum",
+      "video": "O44oJl8uh8Y",
+      "id": "GEAR-000044"
+    },
+    {
+      "name": "Rappell Dock",
+      "brand": "Rappell",
+      "video": "O44oJl8uh8Y",
+      "id": "GEAR-000042"
+    },
+    {
+      "name": "Camo 2",
+      "brand": "Reincubate",
+      "video": "D-Tl8Er4gFs",
+      "id": "GEAR-000040"
+    },
+    {
+      "name": "Lenovo ThinkCenter M81",
+      "brand": "Lenovo",
+      "video": "qPLi5aN2-g4",
+      "id": "GEAR-000039"
+    },
+    {
+      "name": "SL60W",
+      "brand": "Bitful",
+      "video": "O-1JCP5trT0",
+      "id": "GEAR-000038"
+    },
+    {
+      "name": "Samtian Lights",
+      "brand": "Samtian",
+      "video": "RrYv3EoPvug",
+      "id": "GEAR-000037"
+    },
+    {
+      "name": "NAS Server",
+      "brand": "Generic/Custom Build",
+      "video": "RrYv3EoPvug",
+      "id": "GEAR-000036"
+    },
+    {
+      "name": "Source Record Plugin",
+      "brand": "Community Plugin",
+      "video": "5MpsYpxRIso",
+      "id": "GEAR-000035"
+    },
+    {
+      "name": "Maono Microphone",
+      "brand": "Maono",
+      "video": "B4aemf98dvs",
+      "id": "GEAR-000034"
+    },
+    {
+      "name": "Maono AU-A04",
+      "brand": "Maono",
+      "video": "9w1gHOFn7S8",
+      "id": "GEAR-000033"
+    },
+    {
+      "name": "Rode VideoMicro",
+      "brand": "Rode",
+      "video": "rwI1VT4Dpuk",
+      "id": "GEAR-000031"
+    },
+    {
+      "name": "Zoom H1N",
+      "brand": "Zoom",
+      "video": "rwI1VT4Dpuk",
+      "id": "GEAR-000030"
+    },
+    {
+      "name": "Sony a5100",
+      "brand": "Sony",
+      "video": "rwI1VT4Dpuk",
+      "id": "GEAR-000029"
+    },
+    {
+      "name": "Apogee M1K Compute Stick",
+      "brand": "Apogee",
+      "video": "BfPrQlYUuS0",
+      "id": "GEAR-000026"
+    },
+    {
+      "name": "Arctech Touchpad Keyboard Combo",
+      "brand": "Arctech",
+      "video": "BfPrQlYUuS0",
+      "id": "GEAR-000025"
+    },
+    {
+      "name": "Streamlabs OBS / OBS Studio",
+      "brand": "Streamlabs/OBS Project",
+      "video": "htntkciWkuw",
+      "id": "GEAR-000024"
+    },
+    {
+      "name": "Twitch Guru",
+      "brand": "Twitch Guru",
+      "video": "7nve2PGA8wE",
+      "id": "GEAR-000022"
+    },
+    {
+      "name": "Pixel Chat",
+      "brand": "Pixel Chat",
+      "video": "7nve2PGA8wE",
+      "id": "GEAR-000021"
+    },
+    {
+      "name": "FiFine T669",
+      "brand": "FiFine",
+      "video": "ag4AzrbdUxE",
+      "id": "GEAR-000020"
+    },
+    {
+      "name": "Bower 50-LED Light Panel",
+      "brand": "Bower",
+      "video": "5DTNIrZ7mq4",
+      "id": "GEAR-000019"
+    },
+    {
+      "name": "Generic USB 2.0 HDMI Capture Card",
+      "brand": "Generic/Unbranded",
+      "video": "KiQzZ6Wzi2c",
+      "id": "GEAR-000018"
+    },
+    {
+      "name": "VB-Cable",
+      "brand": "vb-audio",
+      "video": "AP6dweJK8gc",
+      "id": "GEAR-000015"
+    },
+    {
+      "name": "NVIDIA NVENC",
+      "brand": "NVIDIA",
+      "video": "yAEKaNXJffg",
+      "id": "GEAR-000014"
+    },
+    {
+      "name": "X264",
+      "brand": "OBS Studio",
+      "video": "yAEKaNXJffg",
+      "id": "GEAR-000013"
+    },
+    {
+      "name": "Goudan HDMI Capture Card (USB Video)",
+      "brand": "Goudan",
+      "video": "iN5fhx_BVAg",
+      "id": "GEAR-000011"
+    },
+    {
+      "name": "Nanshiba T2S",
+      "brand": "Nanshiba",
+      "video": "ZNSd3l2vkqA",
+      "id": "GEAR-000008"
+    },
+    {
+      "name": "Own3D.TV (Free Stream Alerts)",
+      "brand": "Twitch/Own3D",
+      "video": "1z7ytVIdaWs",
+      "id": "GEAR-000006"
+    },
+    {
+      "name": "OBS WebSocket",
+      "brand": "OBS Project",
+      "video": "XkafCr3Z_IY",
+      "id": "GEAR-000004"
+    }
+  ]
+}
