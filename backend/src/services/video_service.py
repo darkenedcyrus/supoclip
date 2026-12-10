@@ -1667,6 +1667,7 @@ class VideoService:
                 output_format,
                 keep_ranges,
                 burned_hook_title(segment),
+                dax_manual_text=bool((segment.get("workflow_meta") or {}).get("dax_manual_text")),
                 extend_to_sentence=False,
                 layout_report=render_report,
                 broll_overlays=broll_overlays,
